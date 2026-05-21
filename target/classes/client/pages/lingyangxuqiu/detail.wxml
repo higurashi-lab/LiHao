@@ -1,0 +1,73 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+
+
+<view class="detail-box">
+
+
+    <!-- ${column.loginUser}, zhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">账号：</view>
+<view class="detail-item-text">{{detailList.zhanghao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, xingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">姓名：</view>
+<view class="detail-item-text">{{detailList.xingming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物类型：</view>
+<view class="detail-item-text">{{detailList.chongwuleixing}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">领养目的：</view>
+<view class="detail-item-text">{{detailList.lingyangmude}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">发布时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">领养期望</view>
+<view class="detail-item-text">{{detailList.lingyangqiwang}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+    
+
+
+</view>
+
+</view>
+</view>

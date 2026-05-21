@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="content">
+    <!-- 搜索区域 -->
+    <view class="search-box">
+      <view class="search">
+        <view class="search-inp-box">
+          <text class="iconfont icon-sousuo1"></text>
+          <input class="search-input" model:value="{{chongwumingcheng}}" type="text" placeholder="请输入宠物名称" />
+        </view>
+        <view class="searchBtn" bind:tap="search">搜索</view>
+      </view>
+      <button class="category-screen" bind:tap="screenBoxShow">筛选</button>
+    </view>
+
+    <!-- 筛选盒子 -->
+    <view class="info-right" wx:if="{{popopShow}}">
+      <view class="screen-custom-box">
+        <view class='screen-custom-label'>提醒类型</view>
+        <view class='screen-custom-itemBox'>
+          <view bindtap="tixingleixingChange" data-item="{{item}}" wx:for="{{tixingleixingOptions}}" wx:key="index" class="screenTab {{tixingleixing==item?'screenTabActive':''}}">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="screen-custom-box">
+        <view class='screen-custom-label'>完成状态</view>
+        <view class='screen-custom-itemBox'>
+          <view bindtap="shifouwanchengChange" data-item="{{item}}" wx:for="{{shifouwanchengOptions}}" wx:key="index" class="screenTab {{shifouwancheng==item?'screenTabActive':''}}">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="screen-btn-box">
+        <button class="screen-btn-reset" bindtap="screenReset">重置</button>
+        <button class="screen-btn-confirm" bindtap="search">确定</button>
+      </view>
+    </view>
+
+    <!-- 列表区域 -->
+    <view class="list-container">
+      <view class="list-item" wx:for="{{dataList}}" wx:key="id">
+        <view class="item-header">
+          <view class="item-title">
+            <view class="pet-info">
+              <text class="pet-name">{{item.chongwumingcheng}}</text>
+              <text class="type-tag">{{item.tixingleixing}}</text>
+            </view>
+            <text class="status-tag">{{item.shifouwancheng}}</text>
+          </view>
+        </view>
+
+        <view class="item-content">
+          <view class="content-row">
+            <text class="iconfont icon-shijian time-icon"></text>
+            <text class="label">提醒时间：</text>
+            <text class="value">{{item.tixingshijian}}</text>
+          </view>
+          <view class="content-row">
+            <text class="iconfont icon-neirong content-icon"></text>
+            <text class="label">提醒内容：</text>
+            <text class="content-text">{{item.tixingneirong}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-box" wx:if="{{dataList.length == 0}}">
+        <image class="empty-img" src="/static/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无健康提醒</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="form-container">
+    <view class="page-title">{{isEdit ? '编辑健康档案' : '新增健康档案'}}</view>
+
+    <!-- 宠物选择 -->
+    <view class="form-item required">
+      <view class="form-label">选择宠物</view>
+      <picker mode="selector" range="{{chongwuOptions}}" range-key="name" value="{{chongwuIndex}}" bindchange="onChongwuChange">
+        <view class="picker-box">
+          <text class="picker-text {{formData.chongwumingcheng ? '' : 'placeholder'}}">
+            {{formData.chongwumingcheng || '请选择宠物'}}
+          </text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 记录时间 -->
+    <view class="form-item required">
+      <view class="form-label">记录时间</view>
+      <view class="datetime-box">
+        <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+          <view class="picker-box half">
+            <text class="picker-text">{{currentDate}}</text>
+            <text class="iconfont icon-calendar"></text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{currentTime}}" bindchange="onTimeChange">
+          <view class="picker-box half">
+            <text class="picker-text">{{currentTime}}</text>
+            <text class="iconfont icon-time"></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 体温 -->
+    <view class="form-item required">
+      <view class="form-label">体温（℃）</view>
+      <view class="input-box">
+        <input 
+          class="form-input" 
+          type="digit" 
+          placeholder="请输入体温，如：38.5" 
+          value="{{formData.tiwen}}"
+          data-field="tiwen"
+          bindinput="onInputChange"
+        />
+        <text class="unit">℃</text>
+      </view>
+      <view class="form-tip">正常范围：37.5 - 39.5℃</view>
+    </view>
+
+    <!-- 体重 -->
+    <view class="form-item required">
+      <view class="form-label">体重（kg）</view>
+      <view class="input-box">
+        <input 
+          class="form-input" 
+          type="digit" 
+          placeholder="请输入体重，如：5.2" 
+          value="{{formData.tizhong}}"
+          data-field="tizhong"
+          bindinput="onInputChange"
+        />
+        <text class="unit">kg</text>
+      </view>
+    </view>
+
+    <!-- 健康状况 -->
+    <view class="form-item required">
+      <view class="form-label">健康状况</view>
+      <picker mode="selector" range="{{jiankangzhuangkuangOptions}}" value="{{jiankangzhuangkuangIndex}}" bindchange="onJiankangzhuangkuangChange">
+        <view class="picker-box">
+          <text class="picker-text {{formData.jiankangzhuangkuang ? '' : 'placeholder'}}">
+            {{formData.jiankangzhuangkuang || '请选择健康状况'}}
+          </text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入备注信息，如症状、行为变化等" 
+        value="{{formData.beizhu}}"
+        data-field="beizhu"
+        bindinput="onInputChange"
+        maxlength="500"
+        show-count
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-group">
+      <button class="submit-btn" bindtap="onSubmit">
+        {{isEdit ? '保存修改' : '提交'}}
+      </button>
+    </view>
+  </view>
+</view>

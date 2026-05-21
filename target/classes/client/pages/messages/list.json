@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "comment-item": "/component/comment-item/comment-item"
+  },
+  "navigationBarTitleText": "留言板",
+  "navigationBarBackgroundColor":"#C6EBF1",
+  "navigationBarTextStyle": "black"
+}

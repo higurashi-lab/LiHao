@@ -1,0 +1,70 @@
+<view class="chat-container">
+    <!-- 聊天记录区域 -->
+    <scroll-view class="conversation" scroll-y="true" scroll-into-view="{{currentIndex}}">
+        <view id="{{'i'+index}}" wx:for="{{chatHistory}}" wx:key="index">
+            
+            <!-- 客服消息（AI或人工） -->
+            <view wx:if="{{item.adminid != null}}" class="counterpart">
+                <image class="avatar" src="../../static/login.png" mode="aspectFill" />
+                <view class="information">
+                    <!-- 显示客服类型标识 -->
+                    <view class="service-type" wx:if="{{item.adminid == 0}}">
+                        <text class="ai-badge">🤖 AI助手</text>
+                    </view>
+                    <view class="service-type" wx:else>
+                        <text class="human-badge">👤 人工客服</text>
+                    </view>
+                    
+                    <!-- 回复内容 -->
+                    {{item.reply}}
+                    <view class="left"></view>
+                </view>
+            </view>
+
+            <!-- 用户消息 -->
+            <view wx:else class="myself">
+                <view class="myself-information">
+                    <rich-text nodes="{{item.ask}}"></rich-text>
+                    <view class="right"></view>
+                </view>
+                <image class="my-avatar" src="../../static/beauty.png" mode="aspectFill" />
+            </view>
+        </view>
+
+        <!-- 空状态提示 -->
+        <view class="empty-chat" wx:if="{{chatHistory.length === 0}}">
+            <image src="../../static/ai-chat.png" mode="aspectFit" class="empty-img" />
+            <text class="empty-text">您好！我是AI智能助手</text>
+            <text class="empty-desc">有什么可以帮助您的吗？</text>
+        </view>
+    </scroll-view>
+
+    <!-- 输入区域 -->
+    <view class="send">
+        <view class="input-bar">
+            <image src="../../static/jiahao.png" mode="aspectFill" bindtap="addTap" class="jiahao" />
+            <input 
+                type="text" 
+                model:value="{{content}}" 
+                placeholder="请输入您的问题..."
+                placeholder-class="input-placeholder"
+                confirm-type="send"
+                bindconfirm="sendTap"
+                class="chat-input"
+            />
+            <view class="sendBtn" bindtap="sendTap">发送</view>
+        </view>
+
+        <!-- 功能菜单 -->
+        <view wx:if="{{isShow}}" class="function-menu">
+            <view class="menu-item" bindtap="selectFileTap">
+                <text class="menu-icon">📷</text>
+                <text class="menu-text">发送图片</text>
+            </view>
+            <view class="menu-item" bindtap="transferToHuman">
+                <text class="menu-icon">👤</text>
+                <text class="menu-text">转人工客服</text>
+            </view>
+        </view>
+    </view>
+</view>

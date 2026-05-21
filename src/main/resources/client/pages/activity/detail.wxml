@@ -1,0 +1,176 @@
+<view class="container">
+  <!-- 基本信息卡片 - 直接从这里开始，无封面图 -->
+  <view class="info-card">
+    <!-- 活动标题 + 状态标签 -->
+    <view style="position: relative;">
+      <view class="activity-title">{{detail.title}}</view>
+      <view class="status-badge-inline {{statusClass}}">
+        {{statusText}}
+      </view>
+    </view>
+
+    <!-- 信息列表 -->
+    <view class="info-list">
+      <!-- 开始时间 -->
+      <view class="info-item">
+        <view class="info-icon">📅</view>
+        <view class="info-content">
+          <view class="info-label">开始时间</view>
+          <view class="info-value">{{formattedStartTime}}</view>
+        </view>
+      </view>
+
+      <!-- 结束时间 -->
+      <view class="info-item" wx:if="{{detail.endTime}}">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">结束时间</view>
+          <view class="info-value">{{formattedEndTime}}</view>
+        </view>
+      </view>
+
+      <!-- 活动地点 -->
+      <view class="info-item">
+        <view class="info-icon">📍</view>
+        <view class="info-content">
+          <view class="info-label">活动地点</view>
+          <view class="info-value">{{detail.location}}</view>
+        </view>
+      </view>
+
+      <!-- 参与人数 -->
+      <view class="info-item">
+        <view class="info-icon">👥</view>
+        <view class="info-content">
+          <view class="info-label">参与人数</view>
+          <view class="info-value">
+            {{detail.maxParticipants > 0 ? '限' + detail.maxParticipants + '人' : '不限人数'}}
+            <text class="registered-count" wx:if="{{statistics.registeredCount}}">
+              (已报名{{statistics.registeredCount}}人)
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 活动费用 -->
+      <view class="info-item">
+        <view class="info-icon">💰</view>
+        <view class="info-content">
+          <view class="info-label">活动费用</view>
+          <view class="info-value fee-value">
+            {{detail.fee > 0 ? '¥' + detail.fee : '免费'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 组织者 -->
+      <view class="info-item" wx:if="{{detail.organizer}}">
+        <view class="info-icon">👤</view>
+        <view class="info-content">
+          <view class="info-label">组织者</view>
+          <view class="info-value">{{detail.organizer}}</view>
+        </view>
+      </view>
+
+      <!-- 联系方式 -->
+      <view class="info-item" wx:if="{{detail.contactPhone}}">
+        <view class="info-icon">📞</view>
+        <view class="info-content">
+          <view class="info-label">联系方式</view>
+          <view class="info-value">{{detail.contactPhone}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 封面图（如果有的话，显示为独立卡片） -->
+  <view class="cover-card" wx:if="{{detail.coverImage}}" bindtap="previewImage">
+    <image 
+      class="cover-img-small" 
+      src="{{baseURL + detail.coverImage.split(',')[0]}}" 
+      mode="aspectFill"
+    />
+  </view>
+
+  <!-- 活动详情 -->
+  <view class="content-card">
+    <view class="card-title">活动详情</view>
+    <view class="content-text">{{detail.content || '暂无详情描述'}}</view>
+  </view>
+
+  <!-- 活动须知 -->
+  <view class="content-card" wx:if="{{detail.notice}}">
+    <view class="card-title">活动须知</view>
+    <view class="content-text">{{detail.notice}}</view>
+  </view>
+
+  <!-- 报名统计 -->
+  <view class="stats-card" wx:if="{{role === '管理员' && statistics.registeredCount}}">
+    <view class="card-title">报名统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{statistics.registeredCount || 0}}</view>
+        <view class="stat-label">报名人数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{statistics.approvedCount || 0}}</view>
+        <view class="stat-label">已通过</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{statistics.pendingCount || 0}}</view>
+        <view class="stat-label">待审核</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{statistics.rejectedCount || 0}}</view>
+        <view class="stat-label">已拒绝</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员操作 -->
+  <view class="admin-card" wx:if="{{role === '管理员'}}">
+    <view class="card-title">管理操作</view>
+    <view class="admin-btns">
+      <button class="admin-btn primary" bindtap="viewRegistrations">
+        <text>📋</text>
+        <text>查看报名</text>
+      </button>
+      <button class="admin-btn edit" bindtap="editActivity">
+        <text>✏️</text>
+        <text>编辑活动</text>
+      </button>
+      <button class="admin-btn danger" bindtap="deleteActivity">
+        <text>🗑️</text>
+        <text>删除活动</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 100rpx;"></view>
+
+  <!-- 底部按钮栏 -->
+  <view class="bottom-bar">
+    <button 
+      class="btn-register" 
+      wx:if="{{!isRegistered && canRegister}}"
+      bindtap="registerActivity"
+    >
+      立即报名
+    </button>
+    <button 
+      class="btn-registered" 
+      wx:elif="{{isRegistered}}"
+      bindtap="viewMyRegistration"
+    >
+      ✓ 已报名 - 查看详情
+    </button>
+    <button 
+      class="btn-disabled" 
+      wx:else
+      disabled
+    >
+      {{detail.status === 'ended' ? '活动已结束' : detail.status === 'cancelled' ? '活动已取消' : '报名已满'}}
+    </button>
+  </view>
+</view>

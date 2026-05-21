@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "com-video": "/component/com-video/com-video",
+    "com-popup": "/component/com-popup/com-popup"
+  },
+  "navigationBarTitleText": "宠物送养",
+  "navigationBarBackgroundColor":"#C6EBF1",
+  "navigationBarTextStyle": "black"
+}

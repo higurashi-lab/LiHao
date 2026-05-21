@@ -1,0 +1,68 @@
+<view class="register-container">
+<view class="content">
+<view class="userInfo-from">
+    <!-- zhanghao，普,去  -->
+
+
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">账号</view>
+        <input  class="item-input" type="text"    disabled="true" placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+    <!-- xingming，普,$column.unique  -->
+
+
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">姓名</view>
+        <input  class="item-input" type="text"    placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}" >
+        <view  class="item-label"   bindtap="touxiangTap"  >头像</view>
+        <image class="item-img"   bindtap="touxiangTap"   src="{{tempPathtouxiang}}" mode="aspectFill"></image>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <text   class="item-label"  >性别</text>
+        <picker   class="down-item-picker" mode="selector" range="{{xingbieList}}" value="{{xingbieIndex}}" bindchange="xingbieChange">
+            <view class="down-item-picker-text">{{xingbieList[xingbieIndex]}}</view>
+        </picker>
+    </view>
+    <!-- shouji，普,$column.unique  -->
+
+
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">手机</view>
+        <input  class="item-input" type="text"    placeholder="手机" model:value="{{shouji}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <view class="item-label">生日</view>
+        <picker  class="down-item-picker"    mode="date" value="{{shengri}}"  bindchange="shengriChange" >
+            <view class="down-item-picker-text">  {{shengri}}</view>
+        </picker>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <text   class="item-label"  >所在城市</text>
+        <picker   class="down-item-picker" mode="selector" range="{{suozaichengshiList}}" value="{{suozaichengshiIndex}}" bindchange="suozaichengshiChange">
+            <view class="down-item-picker-text">{{suozaichengshiList[suozaichengshiIndex]}}</view>
+        </picker>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <text   class="item-label"  >我的宠物</text>
+        <picker   class="down-item-picker" mode="selector" range="{{wodechongwuList}}" value="{{wodechongwuIndex}}" bindchange="wodechongwuChange">
+            <view class="down-item-picker-text">{{wodechongwuList[wodechongwuIndex]}}</view>
+        </picker>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <text   class="item-label"  >个人标签</text>
+        <picker   class="down-item-picker" mode="selector" range="{{gerenbiaoqianList}}" value="{{gerenbiaoqianIndex}}" bindchange="gerenbiaoqianChange">
+            <view class="down-item-picker-text">{{gerenbiaoqianList[gerenbiaoqianIndex]}}</view>
+        </picker>
+    </view>
+<view class="btn-box">
+    <button class="save-btn" bindtap="saveTap">保存</button>
+    <button class="quite-btn" bindtap="quitTap">退出登录</button>
+
+</view>
+
+</view>
+
+</view>
+</view>

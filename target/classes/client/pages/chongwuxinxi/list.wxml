@@ -1,0 +1,189 @@
+<view class="goodsClassify-container ">
+
+<view class="content">
+    <view class="list-box">
+
+<view class="search">
+
+<view class="search-inp-box">
+<text class="iconfont icon-sousuo1"></text>
+<input class="search-input" model:value="{{chongwumingcheng}}" type="text" id=""   placeholder="宠物名称" />
+</view>
+<view class="searchBtn"  bind:tap="search"  >搜索</view>
+
+</view>
+<button class="category-screen" bind:tap="screenBoxShow">筛选</button>
+
+<!-- 筛选盒子 -->
+<view class="info-right" wx:if="{{popopShow}}">
+
+
+<view class="screen-custom-box">
+<view class='screen-custom-label'>宠物类型</view>
+<view class='screen-custom-itemBox'>
+<view  bindtap="chongwuleixingChange" data-item="{{item}}"    wx:for="{{ chongwuleixingOptions}}"  wx:key="index"
+class="screenTab" class="{{chongwuleixing==item?'screenTabActive':''}}">{{item}}</view>
+</view>
+</view>
+
+<view class="screen-input-box">
+<view class="screen-input-label">宠物品种</view>
+<input class="screen-intervalInput-item" placeholder="请输入宠物品种"  model:value="{{chongwupinzhong}}" />
+</view>
+
+<view class="screen-custom-box">
+<view class='screen-custom-label'>宠物状态</view>
+<view class='screen-custom-itemBox'>
+<view  bindtap="chongwuzhuangtaiChange" data-item="{{item}}"    wx:for="{{ chongwuzhuangtaiOptions}}"  wx:key="index"
+class="screenTab" class="{{chongwuzhuangtai==item?'screenTabActive':''}}">{{item}}</view>
+</view>
+</view>
+
+
+
+<view class="screen-btn-box">
+<button class="screen-btn-reset" bindtap="screenReset">重置</button>
+<button class="screen-btn-confirm" bindtap="search">确定</button>
+</view>
+</view>
+
+
+        <!-- 列表ok -->
+<view class="categoryFlag-box">
+<!-- 样式1,2,3ok -->
+<scroll-view scroll-x="true" class="silder">
+<view class="tab {{activeIndex == index ? 'active' : ''}}"  wx:for="{{silderList}}" wx:key="{{index}}" bindtap="handleTabClick" data-index="{{index}}" data-chongwuleixing="{{item.chongwuleixing}}">{{item.chongwuleixing}}</view>
+</scroll-view>
+
+<view class="goodsList-box">
+<!-- 样式1,2ok -->
+<!-- 样式3ok -->
+<view class="goodsList-box">
+    <view  wx:for="{{goodsListData}}" wx:key="index">
+        <view  wx:if="{{!item.child}}"  class="goods-item-box1" bind:tap="detailBtn" data-item="{{item}}"  >
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{item}}" >
+{{item.chongwumingcheng}}
+    </view>
+<image class="goods-img" bind:tap="detailBtn" data-item="{{item}}"  src="{{baseURL+item.chongwutupian}}" mode="aspectFill" />
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{item}}" >
+{{item.chongwuleixing}}
+    </view>
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{item}}" >
+宠物状态:{{item.chongwuzhuangtai}}
+    </view>
+<view class="operate-box">
+  <view class="edit-box" wx:if="{{editAuth}}">
+          <text   class="iconfont icon-xiugai1 edit-icons"></text>
+   <text bind:tap="editBtn" data-id="{{item.id}}" class="edit-text">修改</text>
+</view>
+<view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+   <text   class="iconfont icon-shanchu1 del-icons"></text>
+   <text data-id="{{item.id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+</view>
+</view>
+
+       </view>
+        <view wx:if="{{item.child}}" wx:for="{{item}}" wx:for-item="val"  class="goods-item-box2"   >
+            <view class="goods-item-box2-left"  wx:if="{{val[0]}}"  bind:tap="detailBtn"   data-item="{{val[0]}}"  >
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[0]}}">
+{{val[0].chongwumingcheng}}
+</view>
+<image class="goods-img"   src="{{baseURL+val[0].chongwutupian}}" mode="aspectFill" />
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[0]}}">
+{{val[0].chongwuleixing}}
+</view>
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[0]}}">
+宠物状态: {{val[0].chongwuzhuangtai}}
+</view>
+<view class="operate-box">
+<view class="edit-box" wx:if="{{editAuth}}">
+    <text   class="iconfont icon-xiugai1 edit-icons"></text>
+<text bind:tap="editBtn" data-id="{{val[0].id}}" class="edit-text">修改</text>
+</view>
+<view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+<text   class="iconfont icon-shanchu1 del-icons"></text>
+<text data-id="{{val[0].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+</view>
+</view>
+
+            </view>
+            <view class="goods-item-box2-right" wx:if="{{val[1]}}"     bind:tap="detailBtn" data-item="{{val[1]}}" >
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[1]}}">
+    {{val[1].chongwumingcheng}}
+</view>
+<image class="goods-img"  bind:tap="detailBtn" data-item="{{val[1]}}" src="{{baseURL+val[1].chongwutupian}}"  mode="aspectFill" />
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[1]}}">
+    {{val[1].chongwuleixing}}
+</view>
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwuxinxi"  data-item="{{val[1]}}">
+    宠物状态:{{val[1].chongwuzhuangtai}}
+</view>
+                <view class="operate-box">
+                                            <view class="edit-box" wx:if="{{editAuth}}">
+                                                    <text   class="iconfont icon-xiugai1 edit-icons"></text>
+                        <text bind:tap="editBtn" data-id="{{val[1].id}}" class="edit-text">修改</text>
+                    </view>
+                    <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+                        <text   class="iconfont icon-shanchu1 del-icons"></text>
+                        <text data-id="{{val[1].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+                    </view>
+                                        </view>
+
+            </view>
+        </view>
+
+    </view>
+</view>
+
+
+<!-- 样式5ok -->
+
+</view>
+
+
+
+
+<button  class="add-btn" wx:if="{{addAuth}}" bind:tap="addTap">新增</button>
+
+
+
+
+
+
+
+    </view>
+
+
+        <!-- 新闻 -->
+
+
+
+</view>
+</view>
+
+<!-- 添加我的宠物弹窗 -->
+<view class="my-pet-modal" wx:if="{{showMyPetModal}}">
+  <view class="modal-mask" bind:tap="closeMyPetModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">添加我的宠物</text>
+      <text class="modal-close" bind:tap="closeMyPetModal">×</text>
+    </view>
+    <view class="modal-body">
+      <image class="modal-icon" src="/static/pet-icon.png" mode="aspectFit"></image>
+      <text class="modal-desc">点击下方按钮，添加属于您的宠物信息</text>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn-cancel" bind:tap="closeMyPetModal">取消</button>
+      <button class="modal-btn-confirm" bind:tap="goToAddMyPet">去添加</button>
+    </view>
+  </view>
+</view>
+
+<!-- 浮动按钮：添加我的宠物 -->
+<view class="float-add-btn" bind:tap="openMyPetModal">
+  <text class="iconfont icon-tianjia"></text>
+  <text class="float-btn-text">我的宠物</text>
+</view>
+
+</view>

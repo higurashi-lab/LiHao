@@ -1,0 +1,124 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#06988830'   indicator-active-color="#069888"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+<view class="price-box">
+<view  wx:if="{{islike}}" class="iconfont icon-likefill1  storeUp"  bind:tap="cancelLikeTap"></view>
+<view wx:else="" class="iconfont   icon-likeline1 cancel-storeUp"   bind:tap="likeTap"></view>
+</view>
+
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物名称：</view>
+<view class="detail-item-text">{{detailList.chongwumingcheng}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">宠物图片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.chongwutupian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物类型：</view>
+<view class="detail-item-text">{{detailList.chongwuleixing}}</view>
+</view>
+    <!-- ${column.loginUser}, chongwupinzhong,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物品种：</view>
+<view class="detail-item-text">{{detailList.chongwupinzhong}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, chongwuxingbie,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物性别：</view>
+<view class="detail-item-text">{{detailList.chongwuxingbie}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, chongwunianling,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物年龄：</view>
+<view class="detail-item-text">{{detailList.chongwunianling}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物状态：</view>
+<view class="detail-item-text">{{detailList.chongwuzhuangtai}}</view>
+</view>
+    <!-- ${column.loginUser}, storeupnum,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">收藏数量：</view>
+<view class="detail-item-text">{{detailList.storeupnum}}</view>
+</view>
+
+
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">健康状况</view>
+<view class="detail-item-text">{{detailList.jiankangzhuangkuang}}</view>
+</view>
+<view class="detail-item-box">
+<view class="detail-item-label">领养条件</view>
+<view class="detail-item-text">{{detailList.lingyangtiaojian}}</view>
+</view>
+
+
+
+
+
+<view class="commment-box">
+<view class="commment-header">
+<view class="commment-title">评论</view>
+<view class="comment-add-box" bind:tap="addCommentap">
+            <view class="comment-add-icon" class="iconfont icon-xinzeng1"></view>
+    <view class="comment-add-text">添加评论</view>
+</view>
+</view>
+<view class="commment-item" wx:for="{{commmentList}}" wx:key="index">
+<view class="comment-item-user">
+    <image class="item-avatar" src="{{baseURL+item.avatarurl}}" mode="aspectFit" />
+    <view class="item-nickname">{{item.nickname}}</view>
+</view>
+<view :style='{"margin":"8rpx 0 8rpx 0","lineHeight":"48rpx","fontSize":"28rpx","color":"#666666","textIndent":"2em"}' class="text-gray text-content text-df">
+    </view>
+<view class="commment-item-box">
+    <rich-text nodes="{{item.content}}" />
+</view>
+<view class="commment-time">{{item.addtime}}</view>
+</view>
+</view>
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+
+
+</view>
+</view>

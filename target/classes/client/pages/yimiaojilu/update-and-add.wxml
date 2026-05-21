@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="form-container">
+    <!-- 页面标题 -->
+    <view class="page-title">
+      <text class="iconfont icon-yimiao"></text>
+      <text>{{id ? '编辑疫苗记录' : '新增疫苗记录'}}</text>
+    </view>
+
+    <!-- 表单区域 -->
+    <view class="form-box">
+      <!-- 宠物选择 -->
+      <view class="form-item required">
+        <view class="item-label">
+          <text class="iconfont icon-chongwu"></text>
+          <text>选择宠物</text>
+        </view>
+        <picker mode="selector" range="{{chongwuList}}" range-key="chongwumingcheng" value="{{chongwuIndex}}" bindchange="chongwuChange">
+          <view class="picker-value {{chongwuIndex == -1 ? 'placeholder' : ''}}">
+            {{chongwuIndex != -1 ? chongwuList[chongwuIndex].chongwumingcheng : '请选择宠物'}}
+            <text class="iconfont icon-arrow-right"></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- ✅ 疫苗名称输入框（改为输入框） -->
+      <view class="form-item required">
+        <view class="item-label">
+          <text class="iconfont icon-yimiao"></text>
+          <text>疫苗名称</text>
+        </view>
+        <input 
+          class="input-value" 
+          type="text" 
+          placeholder="请输入疫苗名称，如：狂犬疫苗、犬八联等" 
+          value="{{detail.yimiaomingcheng}}" 
+          bindinput="yimiaomingchengInput" 
+        />
+      </view>
+
+      <!-- 接种时间 -->
+      <view class="form-item required">
+        <view class="item-label">
+          <text class="iconfont icon-time"></text>
+          <text>接种时间</text>
+        </view>
+        <view class="datetime-picker">
+          <picker mode="date" value="{{jiezhongshijianDate}}" bindchange="jiezhongshijianDateChange">
+            <view class="picker-value {{!jiezhongshijianDate ? 'placeholder' : ''}}">
+              {{jiezhongshijianDate || '选择日期'}}
+            </view>
+          </picker>
+          <picker mode="time" value="{{jiezhongshijianTime}}" bindchange="jiezhongshijianTimeChange">
+            <view class="picker-value {{!jiezhongshijianTime ? 'placeholder' : ''}}">
+              {{jiezhongshijianTime || '选择时间'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 下次接种时间 -->
+      <view class="form-item">
+        <view class="item-label">
+          <text class="iconfont icon-time"></text>
+          <text>下次接种时间</text>
+        </view>
+        <view class="datetime-picker">
+          <picker mode="date" value="{{xiacijieshongshijianDate}}" bindchange="xiacijieshongshijianDateChange">
+            <view class="picker-value {{!xiacijieshongshijianDate ? 'placeholder' : ''}}">
+              {{xiacijieshongshijianDate || '选择日期'}}
+            </view>
+          </picker>
+          <picker mode="time" value="{{xiacijieshongshijianTime}}" bindchange="xiacijieshongshijianTimeChange">
+            <view class="picker-value {{!xiacijieshongshijianTime ? 'placeholder' : ''}}">
+              {{xiacijieshongshijianTime || '选择时间'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 接种医院 -->
+      <view class="form-item required">
+        <view class="item-label">
+          <text class="iconfont icon-hospital"></text>
+          <text>接种医院</text>
+        </view>
+        <input class="input-value" type="text" placeholder="请输入接种医院" value="{{detail.jiezhongyiyuan}}" bindinput="jiezhongyiyuanInput" />
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item textarea-item">
+        <view class="item-label">
+          <text class="iconfont icon-beizhu"></text>
+          <text>备注信息</text>
+        </view>
+        <textarea class="textarea-value" placeholder="请输入备注信息（选填）" value="{{detail.beizhu}}" bindinput="beizhuInput" maxlength="500" auto-height />
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tip-box">
+      <text class="iconfont icon-tishi"></text>
+      <text class="tip-text">请准确填写疫苗接种信息，以便后续跟踪管理</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn" bindtap="submitTap">
+      <text class="iconfont icon-submit"></text>
+      <text>{{id ? '保存修改' : '立即提交'}}</text>
+    </view>
+  </view>
+</view>

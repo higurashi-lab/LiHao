@@ -1,0 +1,46 @@
+<view class="register-container">
+<view class="content">
+<view class="avatar-box">
+<image class="avatar" src="http://codegen.caihongy.cn/20201114/7856ba26477849ea828f481fa2773a95.jpg" mode="aspectFit" />
+</view>
+<view class="box">
+<input type="text" placeholder="账号" model:value="{{zhanghao}}"  />
+</view>
+    <view class="box">
+        <input type="text" placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+<view class="box">
+    <input type="password" placeholder="请输入密码"     model:value="{{mima}}" />
+</view>
+<view class="box">
+<input type="password" placeholder="请确认密码"     model:value="{{mima2}}"/>
+</view>
+<view  class="box"    >头像</view>
+<image class="upload-img"   bindtap="touxiangTap"   src="{{tempPathtouxiang}}" mode="aspectFill"></image>
+<picker mode="selector" range="{{xingbieList}}" value="{{xingbieIndex}}" bindchange="xingbieChange">
+    <input type="text" placeholder="性别"  value="{{xingbieList[xingbieIndex]}}" />
+</picker>
+    <view class="box">
+        <input type="text" placeholder="手机" model:value="{{shouji}}" />
+    </view>
+<picker   mode="date" value="{{shengri}}" bindchange="shengriChange"  >
+
+<input type="text" disabled="true" model:value="{{shengri}}" />
+</picker>
+<picker mode="selector" range="{{suozaichengshiList}}" value="{{suozaichengshiIndex}}" bindchange="suozaichengshiChange">
+    <input type="text" placeholder="所在城市"  value="{{suozaichengshiList[suozaichengshiIndex]}}" />
+</picker>
+<picker mode="selector" range="{{wodechongwuList}}" value="{{wodechongwuIndex}}" bindchange="wodechongwuChange">
+    <input type="text" placeholder="我的宠物"  value="{{wodechongwuList[wodechongwuIndex]}}" />
+</picker>
+<picker mode="selector" range="{{gerenbiaoqianList}}" value="{{gerenbiaoqianIndex}}" bindchange="gerenbiaoqianChange">
+    <input type="text" placeholder="个人标签"  value="{{gerenbiaoqianList[gerenbiaoqianIndex]}}" />
+</picker>
+    <view class="box">
+        <input type="text" bindtap="wodejianjieTap" disabled="true" value="我的简介" />
+    </view>
+        <textarea     style="width: calc(100% - 20px); border: 1px solid #ECECEC;padding: 10px;" value="{{wodejianjie}}" bindinput="wodejianjieInput"></textarea>
+    <button class="register-btn" bindtap="register">注册</button>
+
+</view>
+</view>

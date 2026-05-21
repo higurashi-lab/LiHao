@@ -1,0 +1,102 @@
+<view class="container">
+  <view class="form-section">
+    <!-- 选择需求（仅新增时显示） -->
+    <view class="form-item" wx:if="{{!isEdit && !xuqiuId}}">
+      <view class="form-label required">选择托管需求</view>
+      <picker 
+        mode="selector"
+        range="{{xuqiuList}}"
+        range-key="xuqiubianhao"
+        value="{{selectedXuqiuIndex}}"
+        bindchange="onXuqiuChange"
+      >
+        <view class="picker-view">
+          {{formData.xuqiubianhao || '请选择托管需求'}}
+        </view>
+      </picker>
+      <view class="form-tip" wx:if="{{xuqiuList.length === 0}}">
+        暂无待接单的托管需求
+      </view>
+    </view>
+
+    <!-- 需求编号（自动显示） -->
+    <view class="form-item" wx:if="{{formData.xuqiubianhao}}">
+      <view class="form-label">需求编号</view>
+      <view class="form-value">{{formData.xuqiubianhao}}</view>
+    </view>
+
+    <!-- 宠物名称（自动显示） -->
+    <view class="form-item" wx:if="{{formData.chongwumingcheng}}">
+      <view class="form-label">宠物名称</view>
+      <view class="form-value">{{formData.chongwumingcheng}}</view>
+    </view>
+
+    <!-- 托管类型（自动显示） -->
+    <view class="form-item" wx:if="{{formData.tuoguanleixing}}">
+      <view class="form-label">托管类型</view>
+      <view class="form-value">{{formData.tuoguanleixing}}</view>
+    </view>
+
+    <!-- 托管天数（自动显示） -->
+    <view class="form-item" wx:if="{{formData.tuoguantianshu}}">
+      <view class="form-label">托管天数</view>
+      <view class="form-value">{{formData.tuoguantianshu}}天</view>
+    </view>
+
+    <!-- 开始时间（自动显示） -->
+    <view class="form-item" wx:if="{{formData.kaishishijian}}">
+      <view class="form-label">开始时间</view>
+      <view class="form-value">{{formData.kaishishijian}}</view>
+    </view>
+
+    <!-- 结束时间（自动显示） -->
+    <view class="form-item" wx:if="{{formData.jieshushijian}}">
+      <view class="form-label">结束时间</view>
+      <view class="form-value">{{formData.jieshushijian}}</view>
+    </view>
+
+    <!-- 实付费用 -->
+    <view class="form-item">
+      <view class="form-label required">实付费用</view>
+      <input 
+        class="form-input" 
+        type="digit"
+        placeholder="请输入实付费用（元）"
+        value="{{formData.shifufeiyong}}"
+        bindinput="onShifufeiyongInput"
+      />
+    </view>
+
+    <!-- 用户姓名（自动显示） -->
+    <view class="form-item" wx:if="{{formData.yonghuxingming}}">
+      <view class="form-label">用户姓名</view>
+      <view class="form-value">{{formData.yonghuxingming}}</view>
+    </view>
+
+    <!-- 联系电话（自动显示） -->
+    <view class="form-item" wx:if="{{formData.lianxidianhua}}">
+      <view class="form-label">联系电话</view>
+      <view class="form-value">{{formData.lianxidianhua}}</view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入备注信息"
+        value="{{formData.beizhu}}"
+        bindinput="onBeizhuInput"
+        maxlength="2000"
+        auto-height
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitForm">
+      {{isEdit ? '更新订单' : '确认接单'}}
+    </button>
+  </view>
+</view>

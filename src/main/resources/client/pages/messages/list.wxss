@@ -1,0 +1,21 @@
+.message-container {
+width: 100vw;
+height: 100vh;
+}
+
+.message-box {
+margin: 20rpx;
+display: flex;
+}
+
+.btn {
+background-color: rgb(7, 180, 123);
+padding: 0 60rpx;
+max-width: 30vw;
+align-self: end;
+color: white;
+}
+
+.content {
+width: 100vw;
+}

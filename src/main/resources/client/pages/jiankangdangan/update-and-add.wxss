@@ -1,0 +1,159 @@
+/* 强制重置页面边距 */
+page {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* 容器 */
+  .container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f5f7fa 0%, #fff 100%);
+    padding: 20rpx !important;
+    margin: 0 !important;
+    padding-bottom: 100rpx;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .form-container {
+    background: #fff;
+    border-radius: 0;
+    padding: 40rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* 页面标题 */
+  .page-title {
+    font-size: 40rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40rpx;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* 表单项 */
+  .form-item {
+    margin-bottom: 40rpx;
+  }
+  
+  .form-item.required .form-label::before {
+    content: '*';
+    color: #ff6b6b;
+    margin-right: 8rpx;
+  }
+  
+  .form-label {
+    font-size: 28rpx;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 20rpx;
+    display: block;
+  }
+  
+  /* 选择器 */
+  .picker-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 30rpx;
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    border: 2rpx solid #e9ecef;
+  }
+  
+  .picker-box.half {
+    flex: 1;
+  }
+  
+  .picker-text {
+    font-size: 28rpx;
+    color: #333;
+  }
+  
+  .picker-text.placeholder {
+    color: #999;
+  }
+  
+  .icon-arrow-right,
+  .icon-calendar,
+  .icon-time {
+    font-size: 28rpx;
+    color: #999;
+  }
+  
+  /* 日期时间选择 */
+  .datetime-box {
+    display: flex;
+    gap: 20rpx;
+  }
+  
+  /* 输入框 */
+  .input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    border: 2rpx solid #e9ecef;
+    padding: 24rpx 30rpx;
+  }
+  
+  .form-input {
+    flex: 1;
+    font-size: 28rpx;
+    color: #333;
+  }
+  
+  .unit {
+    font-size: 28rpx;
+    color: #999;
+    margin-left: 16rpx;
+  }
+  
+  /* 表单提示 */
+  .form-tip {
+    font-size: 24rpx;
+    color: #999;
+    margin-top: 12rpx;
+    padding-left: 8rpx;
+  }
+  
+  /* 文本域 */
+  .form-textarea {
+    width: 100%;
+    min-height: 200rpx;
+    padding: 24rpx 30rpx;
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    border: 2rpx solid #e9ecef;
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.6;
+  }
+  
+  /* 按钮组 */
+  .btn-group {
+    margin-top: 60rpx;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-size: 32rpx;
+    padding: 28rpx;
+    border-radius: 50rpx;
+    box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+    font-weight: 500;
+  }
+  
+  .submit-btn::after {
+    border: none;
+  }
+  

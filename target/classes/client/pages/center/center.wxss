@@ -1,0 +1,421 @@
+/* ========================================
+   个人中心页面 - 现代化炫酷设计
+   渐变背景、卡片效果、动画交互
+   ======================================== */
+
+/* 页面容器 */
+page {
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh !important;
+  }
+  
+  .user-container {
+    min-height: calc(100vh - 94rpx) !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+  
+  .content {
+    width: 100% !important;
+    padding: 20rpx !important;
+    position: relative !important;
+    background: transparent !important;
+    min-height: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* ========================================
+     用户信息卡片 - 玻璃态设计
+     ======================================== */
+  .user-info-box, .no-login {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20rpx) !important;
+    -webkit-backdrop-filter: blur(20rpx) !important;
+    border: 2rpx solid rgba(255, 255, 255, 0.3) !important;
+    padding: 30rpx 24rpx !important;
+    margin: 0 0 30rpx 0 !important;
+    border-radius: 24rpx !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 180rpx !important;
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .user-info-box::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -50% !important;
+    right: -50% !important;
+    width: 200% !important;
+    height: 200% !important;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%) !important;
+    animation: shimmer 3s infinite !important;
+  }
+  
+  @keyframes shimmer {
+    0%, 100% {
+      transform: translate(0, 0) !important;
+    }
+    50% {
+      transform: translate(-20rpx, -20rpx) !important;
+    }
+  }
+  
+  .left {
+    width: calc(100% - 80rpx) !important;
+    align-items: center !important;
+    display: flex !important;
+    height: 100% !important;
+    z-index: 1 !important;
+  }
+  
+  .left-img {
+    width: 120rpx !important;
+    height: 120rpx !important;
+    border-radius: 60rpx !important;
+    margin-right: 20rpx !important;
+    border: 4rpx solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .left-desc-box {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  
+  .username {
+    font-size: 32rpx !important;
+    font-weight: bold !important;
+    color: #fff !important;
+    line-height: 1.5 !important;
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .username text {
+    font-size: 24rpx !important;
+    color: #ffd700 !important;
+    margin-left: 8rpx !important;
+  }
+  
+  .balance, .integral {
+    font-size: 24rpx !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    margin-top: 8rpx !important;
+  }
+  
+  .right {
+    width: 60rpx !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1 !important;
+  }
+  
+  .icons {
+    width: 60rpx !important;
+    height: 60rpx !important;
+    line-height: 60rpx !important;
+    font-size: 48rpx !important;
+    color: #fff !important;
+    text-align: center !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 30rpx !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .icons:active {
+    transform: scale(0.9) !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* 未登录状态 */
+  .noLogin {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 36rpx !important;
+    font-weight: bold !important;
+    color: #fff !important;
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* ========================================
+     功能卡片列表 - 网格布局
+     ======================================== */
+  .list-box {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20rpx !important;
+    width: 100% !important;
+  }
+  
+  .list-item {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10rpx) !important;
+    -webkit-backdrop-filter: blur(10rpx) !important;
+    border: none !important;
+    padding: 30rpx 20rpx !important;
+    margin: 0 !important;
+    border-radius: 20rpx !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 160rpx !important;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .list-item::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4rpx !important;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+    transform: scaleX(0) !important;
+    transition: transform 0.3s ease !important;
+  }
+  
+  .list-item:active {
+    transform: scale(0.96) !important;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12) !important;
+  }
+  
+  .list-item:active::before {
+    transform: scaleX(1) !important;
+  }
+  
+  .list-img {
+    width: 64rpx !important;
+    height: 64rpx !important;
+    line-height: 64rpx !important;
+    font-size: 64rpx !important;
+    color: #667eea !important;
+    margin-bottom: 12rpx !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .list-item:active .list-img {
+    transform: scale(1.1) rotate(5deg) !important;
+  }
+  
+  .list-text {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+    font-size: 28rpx !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    text-align: center !important;
+  }
+  
+  .list-icon {
+    position: absolute !important;
+    top: 20rpx !important;
+    right: 20rpx !important;
+    width: 24rpx !important;
+    height: 24rpx !important;
+    line-height: 24rpx !important;
+    font-size: 24rpx !important;
+    color: #999 !important;
+    opacity: 0.5 !important;
+  }
+  
+  /* ========================================
+     二级菜单
+     ======================================== */
+  .second-box {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 0 20rpx 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 16rpx !important;
+    padding: 20rpx !important;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06) !important;
+  }
+  
+  .second-text {
+    flex: 1 !important;
+    padding: 0 20rpx !important;
+    font-size: 28rpx !important;
+    color: #333 !important;
+    line-height: 1.4 !important;
+  }
+  
+  .second-icon {
+    width: 24rpx !important;
+    height: 24rpx !important;
+    line-height: 24rpx !important;
+    font-size: 24rpx !important;
+    color: #999 !important;
+  }
+  
+  /* ========================================
+     弹窗样式
+     ======================================== */
+  .item-input {
+    background: #f5f5f5 !important;
+    padding: 20rpx !important;
+    margin: 20rpx !important;
+    border-radius: 12rpx !important;
+    font-size: 28rpx !important;
+    border: 2rpx solid #e5e5e5 !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .item-input:focus {
+    background: #fff !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1) !important;
+  }
+  
+  /* ========================================
+     特殊图标颜色
+     ======================================== */
+  .icon-ai {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+  }
+  
+  .icon-shezhi1 {
+    color: #fff !important;
+  }
+  
+  /* ========================================
+     响应式优化
+     ======================================== */
+  @media screen and (max-width: 375px) {
+    .list-text {
+      font-size: 26rpx !important;
+    }
+    
+    .list-img {
+      width: 56rpx !important;
+      height: 56rpx !important;
+      font-size: 56rpx !important;
+    }
+    
+    .list-item {
+      height: 140rpx !important;
+    }
+  }
+  
+  /* ========================================
+     订单盒子样式（如果需要）
+     ======================================== */
+  .orderBox {
+    border-radius: 20rpx !important;
+    padding: 20rpx !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    width: 100% !important;
+    margin-bottom: 20rpx !important;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08) !important;
+  }
+  
+  .orderTitle {
+    padding: 0 0 12rpx 0 !important;
+    color: #333 !important;
+    font-weight: bold !important;
+    font-size: 28rpx !important;
+    border-bottom: 2rpx solid #f0f0f0 !important;
+    margin-bottom: 20rpx !important;
+  }
+  
+  .orderList {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  
+  .orderView {
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc(100% / 5) !important;
+    align-items: center !important;
+  }
+  
+  .orderIcons {
+    border-radius: 20rpx !important;
+    padding: 20rpx !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    display: flex !important;
+    width: 80rpx !important;
+    height: 80rpx !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3) !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .orderIcons:active {
+    transform: scale(0.9) !important;
+  }
+  
+  .orderName {
+    padding: 12rpx 0 0 !important;
+    width: 100% !important;
+    font-size: 24rpx !important;
+    text-align: center !important;
+    color: #666 !important;
+  }
+  
+  .orderIcons-iconfont {
+    color: #fff !important;
+    font-size: 44rpx !important;
+  }
+  
+  /* ========================================
+     底部弹窗样式优化
+     ======================================== */
+  .buttom-popup {
+    border-radius: 32rpx 32rpx 0 0 !important;
+    overflow: hidden !important;
+  }
+  
+  .buttom-popup button {
+    width: 200rpx !important;
+    margin: 20rpx auto !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: #fff !important;
+    border-radius: 100rpx !important;
+    border: none !important;
+    height: 80rpx !important;
+    line-height: 80rpx !important;
+    font-size: 28rpx !important;
+    font-weight: bold !important;
+    box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.4) !important;
+  }
+  
+  .buttom-popup button::after {
+    border: none !important;
+  }
+  
+  .buttom-popup button:active {
+    transform: scale(0.95) !important;
+    opacity: 0.8 !important;
+  }
+  

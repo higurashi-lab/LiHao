@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 活动信息 -->
+  <view class="activity-info-section">
+    <view class="activity-title">{{activityDetail.title}}</view>
+    <view class="activity-item">
+      <text class="activity-icon">📅</text>
+      <text>{{formattedStartTime}}</text>
+    </view>
+    <view class="activity-item">
+      <text class="activity-icon">📍</text>
+      <text>{{activityDetail.location}}</text>
+    </view>
+    <view class="activity-item" wx:if="{{activityDetail.fee > 0}}">
+      <text class="activity-icon">💰</text>
+      <text class="fee-text">¥{{activityDetail.fee}}</text>
+    </view>
+    <view class="activity-item" wx:else>
+      <text class="activity-icon">💰</text>
+      <text class="fee-text">免费</text>
+    </view>
+  </view>
+
+  <!-- 报名表单 -->
+  <view class="form-section">
+    <view class="section-title">报名信息</view>
+
+    <view class="form-item">
+      <view class="form-label required">您的姓名</view>
+      <input 
+        class="form-input" 
+        placeholder="请输入您的姓名"
+        value="{{formData.username}}"
+        bindinput="onUsernameInput"
+        maxlength="50"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label required">联系电话</view>
+      <input 
+        class="form-input" 
+        type="number"
+        placeholder="请输入您的手机号"
+        value="{{formData.userPhone}}"
+        bindinput="onPhoneInput"
+        maxlength="11"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">备注说明</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入备注信息（选填）"
+        value="{{formData.remark}}"
+        bindinput="onRemarkInput"
+        maxlength="500"
+        auto-height
+      />
+      <view class="char-count">{{formData.remark.length}}/500</view>
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section">
+    <view class="tips-title">
+      <text class="tips-icon">💡</text>
+      <text>温馨提示</text>
+    </view>
+    <view class="tips-content">
+      <text>1. 提交报名后需等待管理员审核</text>
+      <text>2. 请确保联系方式准确无误</text>
+      <text>3. 审核结果将通过系统通知</text>
+      <text>4. 如有疑问请联系活动组织方</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitForm">
+      提交报名
+    </button>
+  </view>
+</view>

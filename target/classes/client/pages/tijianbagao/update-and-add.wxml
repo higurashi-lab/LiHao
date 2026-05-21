@@ -1,0 +1,175 @@
+<view class="container">
+  <view class="form-container">
+    <view class="page-title">{{isEdit ? '编辑体检报告' : '新增体检报告'}}</view>
+
+    <!-- 宠物选择 -->
+    <view class="form-item required">
+      <view class="form-label">选择宠物</view>
+      <picker mode="selector" range="{{chongwuOptions}}" range-key="name" value="{{chongwuIndex}}" bindchange="onChongwuChange">
+        <view class="picker-box">
+          <text class="picker-text {{formData.chongwumingcheng ? '' : 'placeholder'}}">
+            {{formData.chongwumingcheng || '请选择宠物'}}
+          </text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 体检日期 -->
+    <view class="form-item required">
+      <view class="form-label">体检日期</view>
+      <view class="datetime-box">
+        <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+          <view class="picker-box half">
+            <text class="picker-text">{{currentDate}}</text>
+            <text class="iconfont icon-calendar"></text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{currentTime}}" bindchange="onTimeChange">
+          <view class="picker-box half">
+            <text class="picker-text">{{currentTime}}</text>
+            <text class="iconfont icon-time"></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 检查项目 -->
+    <view class="form-item required">
+      <view class="form-label">检查项目</view>
+      <picker mode="selector" range="{{jianchaxiangmuOptions}}" value="{{jianchaxiangmuIndex}}" bindchange="onJianchaxiangmuChange">
+        <view class="picker-box">
+          <text class="picker-text {{formData.jianchaxiangmu ? '' : 'placeholder'}}">
+            {{formData.jianchaxiangmu || '请选择检查项目'}}
+          </text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 检查医生 -->
+    <view class="form-item">
+      <view class="form-label">检查医生</view>
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="请输入检查医生姓名" 
+        value="{{formData.jianchayisheng}}"
+        data-field="jianchayisheng"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 检查机构 -->
+    <view class="form-item">
+      <view class="form-label">检查机构</view>
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="请输入检查机构名称" 
+        value="{{formData.jianchajigou}}"
+        data-field="jianchajigou"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 检查结果 -->
+    <view class="form-item">
+      <view class="form-label">检查结果</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入详细的检查结果" 
+        value="{{formData.jianchajieguo}}"
+        data-field="jianchajieguo"
+        bindinput="onInputChange"
+        maxlength="1000"
+        show-count
+      />
+    </view>
+
+    <!-- 医生建议 -->
+    <view class="form-item">
+      <view class="form-label">医生建议</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入医生的建议和注意事项" 
+        value="{{formData.yishengjianyi}}"
+        data-field="yishengjianyi"
+        bindinput="onInputChange"
+        maxlength="1000"
+        show-count
+      />
+    </view>
+
+    <!-- 异常指标 -->
+    <view class="form-item">
+      <view class="form-label">异常指标</view>
+      <textarea 
+        class="form-textarea short" 
+        placeholder="如有异常指标，请在此填写" 
+        value="{{formData.yichangzhibiao}}"
+        data-field="yichangzhibiao"
+        bindinput="onInputChange"
+        maxlength="500"
+        show-count
+      />
+    </view>
+
+    <!-- 复查时间 -->
+    <view class="form-item">
+      <view class="form-label">复查时间</view>
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="如需复查，请填写建议复查时间" 
+        value="{{formData.fuchashijian}}"
+        data-field="fuchashijian"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 报告图片 -->
+    <view class="form-item">
+      <view class="form-label">报告图片</view>
+      <view class="upload-box">
+        <view class="image-preview" wx:if="{{uploadedImageUrl}}">
+          <image 
+            class="preview-image" 
+            src="{{uploadedImageUrl}}" 
+            mode="aspectFill"
+            bindtap="previewImage"
+          ></image>
+          <view class="delete-btn" bindtap="deleteImage">
+            <text class="iconfont icon-shanchu1"></text>
+          </view>
+        </view>
+        <view class="upload-btn" wx:else bindtap="chooseImage">
+          <text class="iconfont icon-add"></text>
+          <text class="upload-text">上传报告图片</text>
+        </view>
+      </view>
+      <view class="form-tip">支持jpg、png格式，大小不超过5MB</view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea 
+        class="form-textarea short" 
+        placeholder="其他需要备注的信息" 
+        value="{{formData.beizhu}}"
+        data-field="beizhu"
+        bindinput="onInputChange"
+        maxlength="500"
+        show-count
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-group">
+      <button class="submit-btn" bindtap="onSubmit">
+        {{isEdit ? '保存修改' : '提交'}}
+      </button>
+    </view>
+  </view>
+</view>

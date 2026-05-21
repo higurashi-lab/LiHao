@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <input 
+        class="search-input" 
+        placeholder="搜索活动标题" 
+        value="{{searchForm.title}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list">
+    <view 
+      class="activity-item"
+      wx:for="{{goodsListData}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-item="{{item}}"
+      bindtap="detailBtn"
+    >
+      <!-- 活动卡片内容 -->
+      <view class="card-content">
+        <!-- 左侧封面图 -->
+        <view class="activity-cover">
+          <image 
+            class="cover-img" 
+            src="{{item.coverImage ? baseURL + item.coverImage : '/static/default-activity.png'}}" 
+            mode="aspectFill"
+          />
+        </view>
+
+        <!-- 右侧信息 -->
+        <view class="activity-info">
+          <!-- 状态标签 - 固定显示即将开始 -->
+          <view class="status-tag status-upcoming">
+            即将开始
+          </view>
+
+          <!-- 活动标题 -->
+          <view class="activity-title">{{item.title}}</view>
+          
+          <!-- 时间 -->
+          <view class="info-row">
+            <text class="info-icon">📅</text>
+            <text class="info-text">{{item.startTime}}</text>
+          </view>
+
+          <!-- 地点 -->
+          <view class="info-row">
+            <text class="info-icon">📍</text>
+            <text class="info-text">{{item.location}}</text>
+          </view>
+
+          <!-- 人数和费用 -->
+          <view class="info-row info-bottom">
+            <view class="info-left">
+              <text class="info-icon">👥</text>
+              <text class="info-text">{{item.maxParticipants > 0 ? '限' + item.maxParticipants + '人' : '不限'}}</text>
+            </view>
+            <view class="info-right">
+              <text class="fee-label">费用:</text>
+              <text class="fee-value">{{item.fee > 0 ? '¥' + item.fee : '免费'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 管理按钮（仅管理员） -->
+      <view class="action-btns" wx:if="{{editAuth || delAuth}}" catchtap="stopPropagation">
+        <view class="edit-btn" wx:if="{{editAuth}}" data-id="{{item.id}}" catchtap="editBtn">编辑</view>
+        <view class="delete-btn" wx:if="{{delAuth}}" data-id="{{item.id}}" catchtap="deleteBtn">删除</view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{goodsListData.length === 0}}">
+      <image class="empty-img" src="/static/empty.png" mode="aspectFit" />
+      <text class="empty-text">暂无即将开始的活动</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{goodsListData.length > 0 && !flag}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮（管理员） -->
+  <view class="add-btn" wx:if="{{addAuth}}" bindtap="addTap">
+    <text class="add-icon">+</text>
+  </view>
+
+  <!-- 返回顶部按钮 -->
+  <view class="back-to-top" wx:if="{{showToTopButton}}" bindtap="backToTop">
+    <text class="top-icon">↑</text>
+  </view>
+</view>

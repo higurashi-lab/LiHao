@@ -1,0 +1,258 @@
+/* 强制重置页面边距 */
+page {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* 容器 */
+  .container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 40%, #f5f7fa 40%, #f5f7fa 100%);
+    padding: 0 !important;
+    margin: 0 !important;
+    padding-bottom: 120rpx;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .detail-container {
+    padding-top: 40rpx;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* 头部卡片 */
+  .header-card {
+    background: #fff;
+    border-radius: 0;
+    padding: 40rpx;
+    margin: 0 0 20rpx 0;
+    box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.15);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .pet-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+  }
+  
+  .pet-name {
+    font-size: 40rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 健康状态标签 */
+  .status-badge {
+    padding: 12rpx 28rpx;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+    color: #fff;
+    font-weight: 500;
+  }
+  
+  .status-jiankang,
+  .status-lianghao {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  }
+  
+  .status-yiban {
+    background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+  }
+  
+  .status-jiaocha,
+  .status-xujiuyi {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  }
+  
+  /* 记录时间 */
+  .record-time {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    color: #999;
+    font-size: 26rpx;
+  }
+  
+  .icon-time {
+    font-size: 28rpx;
+  }
+  
+  .time-text {
+    font-size: 26rpx;
+  }
+  
+  /* 信息卡片 */
+  .info-card {
+    background: #fff;
+    border-radius: 0;
+    padding: 40rpx;
+    margin: 0 0 20rpx 0;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* 卡片标题 */
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-bottom: 30rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 2rpx solid #f0f0f0;
+  }
+  
+  .card-title .iconfont {
+    font-size: 36rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .title-text {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 健康指标网格 */
+  .metrics-grid {
+    display: flex;
+    gap: 20rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .metric-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    padding: 30rpx;
+    background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%);
+    border-radius: 16rpx;
+  }
+  
+  /* 指标图标 */
+  .metric-icon {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40rpx;
+    color: #fff;
+  }
+  
+  .metric-icon.temperature {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  }
+  
+  .metric-icon.weight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  /* 指标内容 */
+  .metric-content {
+    flex: 1;
+  }
+  
+  .metric-label {
+    font-size: 24rpx;
+    color: #999;
+    margin-bottom: 8rpx;
+  }
+  
+  .metric-value {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .metric-value .unit {
+    font-size: 24rpx;
+    font-weight: normal;
+    color: #999;
+    margin-left: 4rpx;
+  }
+  
+  /* 参考范围 */
+  .reference-box {
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    padding: 20rpx 24rpx;
+  }
+  
+  .reference-item {
+    font-size: 26rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  .ref-label {
+    color: #999;
+  }
+  
+  .ref-value {
+    color: #667eea;
+    font-weight: 500;
+  }
+  
+  /* 备注内容 */
+  .remark-content {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.8;
+    padding: 20rpx;
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    border-left: 4rpx solid #667eea;
+  }
+  
+  /* 操作按钮 */
+  .action-btns {
+    display: flex;
+    gap: 20rpx;
+    margin-top: 40rpx;
+  }
+  
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+    padding: 28rpx;
+    border-radius: 50rpx;
+    font-size: 32rpx;
+    font-weight: 500;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .action-btn::after {
+    border: none;
+  }
+  
+  .edit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+  }
+  
+  .delete-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    color: #fff;
+  }
+  
+  .action-btn .iconfont {
+    font-size: 36rpx;
+  }
+  
+  .btn-text {
+    font-size: 32rpx;
+  }
+  

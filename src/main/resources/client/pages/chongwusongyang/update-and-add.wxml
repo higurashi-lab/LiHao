@@ -1,0 +1,141 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">宠物名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.chongwumingcheng==true}}"  placeholder="宠物名称" model:value="{{chongwumingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadchongwutupian">
+    <view   class="item-label">宠物图片</view>
+    <image  src="{{chongwutupianPath?chongwutupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >宠物类型</view>
+    <picker   class="down-item-picker"     bindchange="chongwuleixingChange" value="{{chongwuleixingIndex}}"  range="{{chongwuleixingList}}">
+                <view class="down-item-picker-text">
+                    {{chongwuleixingIndex||chongwuleixingIndex==0?chongwuleixingList[chongwuleixingIndex]:"请选择宠物类型"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">宠物性别</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.chongwuxingbie==true}}"  placeholder="宠物性别" model:value="{{chongwuxingbie}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">宠物年龄</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.chongwunianling==true}}"  placeholder="宠物年龄" model:value="{{chongwunianling}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >是否已注射疫苗</view>
+    <picker   class="down-item-picker"     bindchange="shifouyizhusheyimiaoChange" value="{{shifouyizhusheyimiaoIndex}}"  range="{{shifouyizhusheyimiaoList}}">
+                <view class="down-item-picker-text">
+                    {{shifouyizhusheyimiaoIndex||shifouyizhusheyimiaoIndex==0?shifouyizhusheyimiaoList[shifouyizhusheyimiaoIndex]:"请选择是否已注射疫苗"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box">
+    <view class="item-label" >是否已绝育</view>
+    <picker   class="down-item-picker"     bindchange="shifouyijueyuChange" value="{{shifouyijueyuIndex}}"  range="{{shifouyijueyuList}}">
+                <view class="down-item-picker-text">
+                    {{shifouyijueyuIndex||shifouyijueyuIndex==0?shifouyijueyuList[shifouyijueyuIndex]:"请选择是否已绝育"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box">
+    <view class="item-label" >是否已驱虫</view>
+    <picker   class="down-item-picker"     bindchange="shifouyiquchongChange" value="{{shifouyiquchongIndex}}"  range="{{shifouyiquchongList}}">
+                <view class="down-item-picker-text">
+                    {{shifouyiquchongIndex||shifouyiquchongIndex==0?shifouyiquchongList[shifouyiquchongIndex]:"请选择是否已驱虫"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box">
+    <view class="item-label" >是否免费</view>
+    <picker   class="down-item-picker"     bindchange="shifoumianfeiChange" value="{{shifoumianfeiIndex}}"  range="{{shifoumianfeiList}}">
+                <view class="down-item-picker-text">
+                    {{shifoumianfeiIndex||shifoumianfeiIndex==0?shifoumianfeiList[shifoumianfeiIndex]:"请选择是否免费"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box"  >
+        <view class="item-label">发布时间</view>
+        <view class="down-item-picker"  bindtap="onfabushijianTap">
+            <view class="down-item-picker-text">         {{fabushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showfabushijian}}" bind:dateHandler="fabushijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shouji==true}}"  placeholder="手机" model:value="{{shouji}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

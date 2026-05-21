@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="detail-container">
+    <!-- 头部信息卡片 -->
+    <view class="header-card">
+      <view class="header-top">
+        <view class="pet-info">
+          <text class="pet-name">{{detail.chongwumingcheng}}</text>
+          <text class="vaccine-tag">{{detail.yimiaomingcheng}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 接种信息卡片 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="iconfont icon-yimiao"></text>
+        <text class="title-text">接种信息</text>
+      </view>
+      <view class="card-content">
+        <view class="info-item">
+          <text class="item-label">疫苗名称</text>
+          <text class="item-value">{{detail.yimiaomingcheng}}</text>
+        </view>
+        <view class="info-item">
+          <text class="item-label">接种时间</text>
+          <text class="item-value">{{detail.jiezhongshijian}}</text>
+        </view>
+        <view class="info-item">
+          <text class="item-label">接种医院</text>
+          <text class="item-value">{{detail.jiezhongyiyuan}}</text>
+        </view>
+        <view class="info-item" wx:if="{{detail.xiacijieshongshijian}}">
+          <text class="item-label">下次接种时间</text>
+          <text class="item-value next-time">{{detail.xiacijieshongshijian}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注信息卡片 -->
+    <view class="info-card" wx:if="{{detail.beizhu}}">
+      <view class="card-title">
+        <text class="iconfont icon-beizhu"></text>
+        <text class="title-text">备注信息</text>
+      </view>
+      <view class="card-content">
+        <view class="remark-text">{{detail.beizhu}}</view>
+      </view>
+    </view>
+
+    <!-- 温馨提示卡片 -->
+    <view class="tip-card">
+      <view class="tip-title">
+        <text class="iconfont icon-tishi"></text>
+        <text>温馨提示</text>
+      </view>
+      <view class="tip-content">
+        <view class="tip-item">• 接种后请观察宠物15-30分钟，确保无异常反应</view>
+        <view class="tip-item">• 接种后1周内避免洗澡和剧烈运动</view>
+        <view class="tip-item">• 如出现食欲不振、精神萎靡等症状请及时就医</view>
+        <view class="tip-item">• 请按时进行下次疫苗接种，保证免疫效果</view>
+      </view>
+    </view>
+
+    <!-- 底部操作按钮 -->
+    <view class="footer-btn">
+      <button class="edit-btn" bindtap="editTap">
+        <text class="iconfont icon-xiugai1"></text>
+        <text>编辑记录</text>
+      </button>
+    </view>
+  </view>
+</view>

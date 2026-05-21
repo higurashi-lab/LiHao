@@ -1,0 +1,144 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#06988830'   indicator-active-color="#069888"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物名称：</view>
+<view class="detail-item-text">{{detailList.chongwumingcheng}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">宠物图片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.chongwutupian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物类型：</view>
+<view class="detail-item-text">{{detailList.chongwuleixing}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物性别：</view>
+<view class="detail-item-text">{{detailList.chongwuxingbie}}</view>
+</view>
+    <!-- ${column.loginUser}, chongwunianling,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物年龄：</view>
+<view class="detail-item-text">{{detailList.chongwunianling}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shifouyizhusheyimiao,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">是否已注射疫苗：</view>
+<view class="detail-item-text">{{detailList.shifouyizhusheyimiao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shifouyijueyu,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">是否已绝育：</view>
+<view class="detail-item-text">{{detailList.shifouyijueyu}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shifouyiquchong,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">是否已驱虫：</view>
+<view class="detail-item-text">{{detailList.shifouyiquchong}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shifoumianfei,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">是否免费：</view>
+<view class="detail-item-text">{{detailList.shifoumianfei}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">发布时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+    <!-- ${column.loginUser}, zhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">账号：</view>
+<view class="detail-item-text">{{detailList.zhanghao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, xingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">姓名：</view>
+<view class="detail-item-text">{{detailList.xingming}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shouji,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">手机：</view>
+<view class="detail-item-text">{{detailList.shouji}}</view>
+</view>
+
+
+
+
+
+
+<view  class="detail-item-box">
+<view class="detail-item-label">审核状态：</view>
+<view wx:if="{{detailList.sfsh=='是'}}" class="text" class="detail-item-text">通过</view>
+<view wx:if="{{detailList.sfsh=='否'}}" class="text" class="detail-item-text">不通过</view>
+<view wx:if="{{detailList.sfsh=='待审核'}}" class="text" class="detail-item-text">待审核</view>
+</view>
+<view class="detail-item-box">
+<view class="detail-item-label">回复内容</view>
+<view class="detail-item-text">{{detailList.shhf}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+    
+
+
+</view>
+
+</view>
+</view>

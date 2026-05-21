@@ -1,0 +1,169 @@
+<view class="container">
+  <!-- 基本信息卡片 -->
+  <view class="info-card">
+    <view style="position: relative;">
+      <view class="activity-title">订单编号：{{detail.dingdanbianhao}}</view>
+      <view class="status-badge-inline {{detail.dingdanzhuangtai === '待支付' ? 'status-pending' : detail.dingdanzhuangtai === '已支付' ? 'status-paid' : detail.dingdanzhuangtai === '已完成' ? 'status-completed' : 'status-cancelled'}}">
+        {{detail.dingdanzhuangtai}}
+      </view>
+    </view>
+
+    <!-- 信息列表 -->
+    <view class="info-list">
+      <!-- 需求编号 -->
+      <view class="info-item">
+        <view class="info-icon">📋</view>
+        <view class="info-content">
+          <view class="info-label">需求编号</view>
+          <view class="info-value">{{detail.xuqiubianhao}}</view>
+        </view>
+      </view>
+
+      <!-- 宠物信息 -->
+      <view class="info-item">
+        <view class="info-icon">🐾</view>
+        <view class="info-content">
+          <view class="info-label">宠物信息</view>
+          <view class="info-value">{{detail.chongwumingcheng}}</view>
+        </view>
+      </view>
+
+      <!-- 托管类型 -->
+      <view class="info-item">
+        <view class="info-icon">📋</view>
+        <view class="info-content">
+          <view class="info-label">托管类型</view>
+          <view class="info-value">{{detail.tuoguanleixing}}</view>
+        </view>
+      </view>
+
+      <!-- 托管天数 -->
+      <view class="info-item">
+        <view class="info-icon">📅</view>
+        <view class="info-content">
+          <view class="info-label">托管天数</view>
+          <view class="info-value">{{detail.tuoguantianshu}}天</view>
+        </view>
+      </view>
+
+      <!-- 开始时间 -->
+      <view class="info-item">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">开始时间</view>
+          <view class="info-value">{{formattedKaishishijian}}</view>
+        </view>
+      </view>
+
+      <!-- 结束时间 -->
+      <view class="info-item">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">结束时间</view>
+          <view class="info-value">{{formattedJieshushijian}}</view>
+        </view>
+      </view>
+
+      <!-- 实付费用 -->
+      <view class="info-item">
+        <view class="info-icon">💰</view>
+        <view class="info-content">
+          <view class="info-label">实付费用</view>
+          <view class="info-value fee-value">¥{{detail.shifufeiyong}}</view>
+        </view>
+      </view>
+
+      <!-- 支付状态 -->
+      <view class="info-item">
+        <view class="info-icon">💳</view>
+        <view class="info-content">
+          <view class="info-label">支付状态</view>
+          <view class="info-value">{{detail.zhifuzhuangtai}}</view>
+        </view>
+      </view>
+
+      <!-- 支付时间 -->
+      <view class="info-item" wx:if="{{formattedZhifushijian}}">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">支付时间</view>
+          <view class="info-value">{{formattedZhifushijian}}</view>
+        </view>
+      </view>
+
+      <!-- 接单时间 -->
+      <view class="info-item" wx:if="{{formattedJiedanshijian}}">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">接单时间</view>
+          <view class="info-value">{{formattedJiedanshijian}}</view>
+        </view>
+      </view>
+
+      <!-- 完成时间 -->
+      <view class="info-item" wx:if="{{formattedWanchengshijian}}">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">完成时间</view>
+          <view class="info-value">{{formattedWanchengshijian}}</view>
+        </view>
+      </view>
+
+      <!-- 用户信息 -->
+      <view class="info-item">
+        <view class="info-icon">👤</view>
+        <view class="info-content">
+          <view class="info-label">用户姓名</view>
+          <view class="info-value">{{detail.yonghuxingming}}</view>
+        </view>
+      </view>
+
+      <!-- 联系电话 -->
+      <view class="info-item">
+        <view class="info-icon">📞</view>
+        <view class="info-content">
+          <view class="info-label">联系电话</view>
+          <view class="info-value">{{detail.lianxidianhua}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="content-card" wx:if="{{detail.beizhu}}">
+    <view class="card-title">备注</view>
+    <view class="content-text">{{detail.beizhu}}</view>
+  </view>
+
+  <!-- 管理员操作 -->
+  <view class="admin-card" wx:if="{{role === '管理员'}}">
+    <view class="card-title">管理操作</view>
+    <view class="admin-btns">
+      <button class="admin-btn primary" bindtap="completeOrder" wx:if="{{canComplete}}">
+        <text>✓</text>
+        <text>完成订单</text>
+      </button>
+      <button class="admin-btn edit" bindtap="editDingdan">
+        <text>✏️</text>
+        <text>编辑</text>
+      </button>
+      <button class="admin-btn danger" bindtap="deleteDingdan">
+        <text>🗑️</text>
+        <text>删除</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 100rpx;"></view>
+
+  <!-- 底部按钮栏（用户） -->
+  <view class="bottom-bar" wx:if="{{role !== '管理员'}}">
+    <button class="btn-pay" bindtap="payOrder" wx:if="{{canPay}}">
+      立即支付 ¥{{detail.shifufeiyong}}
+    </button>
+    <button class="btn-disabled" wx:else disabled>
+      {{detail.dingdanzhuangtai}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,183 @@
+.container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
+    padding-bottom: 150rpx;
+  }
+  
+  .detail-container {
+    padding: 30rpx;
+  }
+  
+  /* 头部卡片 */
+  .header-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 30rpx;
+    padding: 40rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .header-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50rpx;
+    width: 300rpx;
+    height: 300rpx;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+  }
+  
+  .header-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .pet-icon {
+    font-size: 48rpx;
+    margin-right: 20rpx;
+  }
+  
+  .pet-name {
+    font-size: 40rpx;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  .check-tag {
+    display: inline-block;
+    padding: 10rpx 25rpx;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1rpx solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    border-radius: 30rpx;
+    font-size: 26rpx;
+    backdrop-filter: blur(10rpx);
+  }
+  
+  /* 信息卡片 */
+  .info-card {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .card-title {
+    display: flex;
+    align-items: center;
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 25rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 2rpx solid #f5f5f5;
+  }
+  
+  .title-icon {
+    font-size: 36rpx;
+    margin-right: 15rpx;
+  }
+  
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f5f5f5;
+  }
+  
+  .info-row:last-child {
+    border-bottom: none;
+  }
+  
+  .info-label {
+    font-size: 28rpx;
+    color: #666;
+    min-width: 160rpx;
+  }
+  
+  .info-value {
+    flex: 1;
+    font-size: 28rpx;
+    color: #333;
+    text-align: right;
+    word-break: break-all;
+  }
+  
+  /* 内容文本 */
+  .content-text {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.8;
+    word-break: break-all;
+    padding: 20rpx;
+    background: #f8f9fa;
+    border-radius: 15rpx;
+    border-left: 4rpx solid #667eea;
+  }
+  
+  .content-text.suggest {
+    background: #fff8e1;
+    border-left-color: #ffa726;
+  }
+  
+  .content-text.warning {
+    background: #ffebee;
+    border-left-color: #ef5350;
+    color: #d32f2f;
+  }
+  
+  /* 图片展示 */
+  .image-box {
+    margin-top: 20rpx;
+  }
+  
+  .report-image {
+    width: 100%;
+    height: 400rpx;
+    border-radius: 15rpx;
+    background: #f5f5f5;
+  }
+  
+  /* 按钮组 */
+  .btn-group {
+    position: fixed;
+    bottom: 30rpx;
+    left: 30rpx;
+    right: 30rpx;
+    z-index: 100;
+  }
+  
+  .edit-btn {
+    width: 100%;
+    height: 90rpx;
+    line-height: 90rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: 45rpx;
+    font-size: 32rpx;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15rpx;
+    box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+  }
+  
+  .edit-btn .iconfont {
+    font-size: 36rpx;
+  }
+  
+  /* 空状态处理 */
+  .empty-text {
+    text-align: center;
+    color: #999;
+    font-size: 28rpx;
+    padding: 40rpx 0;
+  }
+  

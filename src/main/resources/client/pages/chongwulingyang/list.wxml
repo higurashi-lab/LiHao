@@ -1,0 +1,144 @@
+<view class="goodsClassify-container ">
+
+    <view class="content">
+        <view class="list-box">
+
+<view class="search">
+
+<view class="search-inp-box">
+<text class="iconfont icon-sousuo1"></text>
+<input class="search-input" model:value="{{chongwumingcheng}}" type="text" id=""   placeholder="宠物名称" />
+</view>
+<view class="searchBtn"  bind:tap="search"  >搜索</view>
+
+</view>
+<button class="category-screen" bind:tap="screenBoxShow">筛选</button>
+
+<!-- 筛选盒子 -->
+<view class="info-right" wx:if="{{popopShow}}">
+
+<view class="screen-input-box">
+<view class="screen-input-label">宠物品种</view>
+<input class="screen-intervalInput-item" placeholder="请输入宠物品种"  model:value="{{chongwupinzhong}}" />
+</view>
+<view class="screen-input-box">
+<view class="screen-input-label">账号</view>
+<input class="screen-intervalInput-item" placeholder="请输入账号"  model:value="{{zhanghao}}" />
+</view>
+
+
+<view class="screen-btn-box">
+<button class="screen-btn-reset" bindtap="screenReset">重置</button>
+<button class="screen-btn-confirm" bindtap="search">确定</button>
+</view>
+</view>
+
+
+            <!-- 列表ok -->
+<view class="categoryFlag-box">
+<view class="goodsList-box">
+    <!-- 样式1,2ok -->
+    <!-- 样式3ok -->
+    <view class="goodsList-box">
+        <view  wx:for="{{goodsListData}}" wx:key="index">
+            <view  wx:if="{{!item.child}}"  class="goods-item-box1" bind:tap="detailBtn" data-item="{{item}}"  >
+        <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{item}}" >
+{{item.chongwumingcheng}}
+        </view>
+   <image class="goods-img" bind:tap="detailBtn" data-item="{{item}}"  src="{{baseURL+item.chongwutupian}}" mode="aspectFill" />
+        <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{item}}" >
+{{item.chongwupinzhong}}
+        </view>
+        <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{item}}" >
+申请时间:{{item.addtime}}
+        </view>
+<view class="operate-box">
+      <view class="edit-box" wx:if="{{editAuth}}">
+              <text   class="iconfont icon-xiugai1 edit-icons"></text>
+       <text bind:tap="editBtn" data-id="{{item.id}}" class="edit-text">修改</text>
+   </view>
+   <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+       <text   class="iconfont icon-shanchu1 del-icons"></text>
+       <text data-id="{{item.id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+   </view>
+   </view>
+
+           </view>
+            <view wx:if="{{item.child}}" wx:for="{{item}}" wx:for-item="val"  class="goods-item-box2"   >
+                <view class="goods-item-box2-left"  wx:if="{{val[0]}}"  bind:tap="detailBtn"   data-item="{{val[0]}}"  >
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[0]}}">
+ {{val[0].chongwumingcheng}}
+    </view>
+    <image class="goods-img"   src="{{baseURL+val[0].chongwutupian}}" mode="aspectFill" />
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[0]}}">
+ {{val[0].chongwupinzhong}}
+    </view>
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[0]}}">
+申请时间: {{val[0].shenqingshijian}}
+    </view>
+<view class="operate-box">
+<view class="edit-box" wx:if="{{editAuth}}">
+        <text   class="iconfont icon-xiugai1 edit-icons"></text>
+    <text bind:tap="editBtn" data-id="{{val[0].id}}" class="edit-text">修改</text>
+</view>
+<view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+    <text   class="iconfont icon-shanchu1 del-icons"></text>
+    <text data-id="{{val[0].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+</view>
+</view>
+
+                </view>
+                <view class="goods-item-box2-right" wx:if="{{val[1]}}"     bind:tap="detailBtn" data-item="{{val[1]}}" >
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[1]}}">
+        {{val[1].chongwumingcheng}}
+    </view>
+    <image class="goods-img"  bind:tap="detailBtn" data-item="{{val[1]}}" src="{{baseURL+val[1].chongwutupian}}"  mode="aspectFill" />
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[1]}}">
+        {{val[1].chongwupinzhong}}
+    </view>
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="chongwulingyang"  data-item="{{val[1]}}">
+        申请时间:{{val[1].addtime}}
+    </view>
+                    <view class="operate-box">
+                                                <view class="edit-box" wx:if="{{editAuth}}">
+                                                        <text   class="iconfont icon-xiugai1 edit-icons"></text>
+                            <text bind:tap="editBtn" data-id="{{val[1].id}}" class="edit-text">修改</text>
+                        </view>
+                        <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+                            <text   class="iconfont icon-shanchu1 del-icons"></text>
+                            <text data-id="{{val[1].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+                        </view>
+                                            </view>
+
+                </view>
+            </view>
+
+        </view>
+    </view>
+
+
+    <!-- 样式5ok -->
+
+    </view>
+
+
+
+
+    <button  class="add-btn" wx:if="{{addAuth}}" bind:tap="addTap">新增</button>
+
+
+
+
+
+
+
+        </view>
+
+
+            <!-- 新闻 -->
+
+
+
+    </view>
+</view>
+</view>

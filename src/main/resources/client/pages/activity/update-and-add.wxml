@@ -1,0 +1,127 @@
+<view class="container">
+  <view class="form-section">
+    <!-- 活动标题 -->
+    <view class="form-item">
+      <view class="form-label required">活动标题</view>
+      <input 
+        class="form-input" 
+        placeholder="请输入活动标题"
+        value="{{formData.title}}"
+        bindinput="onTitleInput"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 封面图片 -->
+    <view class="form-item">
+      <view class="form-label required">封面图片</view>
+      <view class="image-upload">
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{!uploadedImage}}">
+          <text class="iconfont icon-add"></text>
+          <text class="upload-text">上传封面</text>
+        </view>
+        <view class="image-preview" wx:else>
+          <image class="preview-img" src="{{uploadedImage}}" mode="aspectFill" />
+          <view class="delete-btn" bindtap="deleteImage">
+            <text class="iconfont icon-delete"></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 活动时间 -->
+    <view class="form-item">
+      <view class="form-label required">活动时间</view>
+      <picker 
+        mode="multiSelector"
+        bindchange="onTimeChange"
+        value="{{formData.startTime}}"
+      >
+        <view class="picker-view">
+          {{formData.startTime || '请选择活动时间'}}
+        </view>
+      </picker>
+      <!-- 使用datetime-local类型的input（小程序支持） -->
+      <input 
+        class="form-input" 
+        type="text"
+        placeholder="请选择活动时间（格式：2025-12-01 14:00）"
+        value="{{formData.startTime}}"
+        bindinput="onTimeChange"
+      />
+    </view>
+
+    <!-- 活动地点 -->
+    <view class="form-item">
+      <view class="form-label required">活动地点</view>
+      <input 
+        class="form-input" 
+        placeholder="请输入活动地点"
+        value="{{formData.location}}"
+        bindinput="onLocationInput"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 最大人数 -->
+    <view class="form-item">
+      <view class="form-label">最大人数</view>
+      <input 
+        class="form-input" 
+        type="number"
+        placeholder="0表示不限人数"
+        value="{{formData.maxParticipants}}"
+        bindinput="onMaxParticipantsInput"
+      />
+      <view class="form-tip">0表示不限制人数</view>
+    </view>
+
+    <!-- 活动费用 -->
+    <view class="form-item">
+      <view class="form-label">活动费用</view>
+      <input 
+        class="form-input" 
+        type="digit"
+        placeholder="请输入活动费用（元）"
+        value="{{formData.fee}}"
+        bindinput="onFeeInput"
+      />
+      <view class="form-tip">0表示免费活动</view>
+    </view>
+
+    <!-- 活动状态 -->
+    <view class="form-item">
+      <view class="form-label">活动状态</view>
+      <picker 
+        mode="selector"
+        range="{{statusOptions}}"
+        range-key="label"
+        bindchange="onStatusChange"
+      >
+        <view class="picker-view">
+          {{statusOptions[formData.status === 'upcoming' ? 0 : formData.status === 'ongoing' ? 1 : formData.status === 'ended' ? 2 : 3].label}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动详情 -->
+    <view class="form-item">
+      <view class="form-label required">活动详情</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入活动详细内容"
+        value="{{formData.content}}"
+        bindinput="onContentInput"
+        maxlength="2000"
+        auto-height
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitForm">
+      {{isEdit ? '更新活动' : '发布活动'}}
+    </button>
+  </view>
+</view>

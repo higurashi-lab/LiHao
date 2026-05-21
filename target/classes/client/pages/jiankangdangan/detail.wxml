@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="detail-container">
+    <!-- 头部卡片 -->
+    <view class="header-card">
+      <view class="pet-info">
+        <text class="pet-name">{{detail.chongwumingcheng}}</text>
+        <view class="status-badge status-{{detail.jiankangzhuangkuang}}">
+          {{detail.jiankangzhuangkuang}}
+        </view>
+      </view>
+      <view class="record-time">
+        <text class="iconfont icon-time"></text>
+        <text class="time-text">{{detail.jilushijian}}</text>
+      </view>
+    </view>
+
+    <!-- 健康指标卡片 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="iconfont icon-health"></text>
+        <text class="title-text">健康指标</text>
+      </view>
+      
+      <view class="metrics-grid">
+        <view class="metric-item">
+          <view class="metric-icon temperature">
+            <text class="iconfont icon-temperature"></text>
+          </view>
+          <view class="metric-content">
+            <view class="metric-label">体温</view>
+            <view class="metric-value">{{detail.tiwen}}<text class="unit">℃</text></view>
+          </view>
+        </view>
+
+        <view class="metric-item">
+          <view class="metric-icon weight">
+            <text class="iconfont icon-weight"></text>
+          </view>
+          <view class="metric-content">
+            <view class="metric-label">体重</view>
+            <view class="metric-value">{{detail.tizhong}}<text class="unit">kg</text></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 参考范围 -->
+      <view class="reference-box">
+        <view class="reference-item">
+          <text class="ref-label">正常体温：</text>
+          <text class="ref-value">37.5 - 39.5℃</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注信息卡片 -->
+    <view class="info-card" wx:if="{{detail.beizhu}}">
+      <view class="card-title">
+        <text class="iconfont icon-note"></text>
+        <text class="title-text">备注信息</text>
+      </view>
+      <view class="remark-content">
+        {{detail.beizhu}}
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-btns">
+      <button class="action-btn edit-btn" wx:if="{{editAuth}}" bindtap="onEdit">
+        <text class="iconfont icon-edit"></text>
+        <text class="btn-text">编辑</text>
+      </button>
+      <button class="action-btn delete-btn" wx:if="{{delAuth}}" bindtap="onDelete">
+        <text class="iconfont icon-delete"></text>
+        <text class="btn-text">删除</text>
+      </button>
+    </view>
+  </view>
+</view>

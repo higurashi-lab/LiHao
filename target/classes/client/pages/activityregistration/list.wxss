@@ -1,0 +1,423 @@
+/* 微信小程序样式重置 */
+page, view, image, text, button, scroll-view, input {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  
+  page {
+    background: #fff !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  
+  /* 容器 - 完全无边距 */
+  .container {
+    min-height: 100vh !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+  
+  /* 页面标题 - 完全贴边 */
+  .page-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15rpx 20rpx !important;
+    background: #fff !important;
+    border-bottom: 1rpx solid #eee !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+  
+  .header-title {
+    font-size: 34rpx !important;
+    font-weight: bold !important;
+    color: #333 !important;
+  }
+  
+  .header-actions {
+    display: flex !important;
+    align-items: center !important;
+  }
+  
+  .search-icon {
+    font-size: 40rpx !important;
+    padding: 10rpx !important;
+  }
+  
+  /* 搜索框 - 完全贴边 */
+  .search-box {
+    display: flex !important;
+    align-items: center !important;
+    padding: 15rpx 20rpx !important;
+    background: #fff !important;
+    border-bottom: 1rpx solid #eee !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  .search-input {
+    flex: 1 !important;
+    height: 70rpx !important;
+    padding: 0 20rpx !important;
+    background: #f5f5f5 !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+  }
+  
+  .search-btn {
+    margin-left: 20rpx !important;
+    padding: 0 30rpx !important;
+    height: 70rpx !important;
+    line-height: 70rpx !important;
+    background: #4CAF50 !important;
+    color: #fff !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+  }
+  
+  /* 报名列表 - 超强制完全无间隙 */
+  .registration-list {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    width: 100% !important;
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  
+  /* 报名项 - 超强制完全贴边 */
+  .registration-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-bottom: 1rpx solid #e5e5e5 !important;
+    width: 100% !important;
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  
+  /* 活动信息 - 外部贴边，内部有间距 */
+  .activity-info {
+    display: flex !important;
+    padding: 20rpx !important;
+    border-bottom: 1rpx solid #f5f5f5 !important;
+    background: #fff !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  .activity-cover {
+    width: 160rpx !important;
+    height: 160rpx !important;
+    border-radius: 12rpx !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    margin-right: 15rpx !important;
+  }
+  
+  .cover-img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .cover-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 70rpx !important;
+  }
+  
+  .activity-details {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-width: 0 !important;
+  }
+  
+  .activity-title {
+    font-size: 30rpx !important;
+    font-weight: bold !important;
+    color: #333 !important;
+    margin-bottom: 12rpx !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    line-height: 1.4 !important;
+  }
+  
+  .activity-meta {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10rpx !important;
+  }
+  
+  .meta-item {
+    display: flex !important;
+    align-items: center !important;
+    font-size: 24rpx !important;
+    color: #666 !important;
+  }
+  
+  .meta-icon {
+    margin-right: 6rpx !important;
+    font-size: 24rpx !important;
+  }
+  
+  .meta-text {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  
+  .activity-status {
+    display: inline-flex !important;
+    padding: 4rpx 12rpx !important;
+    border-radius: 20rpx !important;
+    font-size: 22rpx !important;
+    margin-top: 10rpx !important;
+    align-self: flex-start !important;
+  }
+  
+  .activity-status-upcoming {
+    background: #E3F2FD !important;
+    color: #2196F3 !important;
+  }
+  
+  .activity-status-ongoing {
+    background: #E8F5E9 !important;
+    color: #4CAF50 !important;
+  }
+  
+  .activity-status-ended {
+    background: #EEEEEE !important;
+    color: #757575 !important;
+  }
+  
+  .activity-status-cancelled {
+    background: #FFEBEE !important;
+    color: #F44336 !important;
+  }
+  
+  /* 报名信息 - 外部贴边，内部有间距 */
+  .registration-info {
+    padding: 20rpx !important;
+    background: #fff !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  .info-row {
+    display: flex !important;
+    margin-bottom: 14rpx !important;
+    gap: 20rpx !important;
+  }
+  
+  .info-row:last-child {
+    margin-bottom: 0 !important;
+  }
+  
+  .info-item {
+    flex: 1 !important;
+    display: flex !important;
+    font-size: 25rpx !important;
+    line-height: 1.6 !important;
+  }
+  
+  .info-item.full {
+    flex: none !important;
+    width: 100% !important;
+  }
+  
+  .info-label {
+    color: #999 !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .info-value {
+    color: #333 !important;
+    word-break: break-all !important;
+  }
+  
+  .info-value.remark {
+    color: #666 !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* 状态行 */
+  .status-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 14rpx !important;
+    padding-top: 14rpx !important;
+    border-top: 1rpx dashed #eee !important;
+  }
+  
+  .registration-status {
+    display: inline-flex !important;
+    padding: 8rpx 18rpx !important;
+    border-radius: 25rpx !important;
+    font-size: 24rpx !important;
+    font-weight: bold !important;
+  }
+  
+  .status-pending {
+    background: #FFF3E0 !important;
+    color: #FF9800 !important;
+  }
+  
+  .status-approved {
+    background: #E8F5E9 !important;
+    color: #4CAF50 !important;
+  }
+  
+  .status-rejected {
+    background: #FFEBEE !important;
+    color: #F44336 !important;
+  }
+  
+  .status-cancelled {
+    background: #EEEEEE !important;
+    color: #757575 !important;
+  }
+  
+  .review-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    font-size: 22rpx !important;
+    color: #999 !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* 审核备注 */
+  .review-remark {
+    margin-top: 14rpx !important;
+    padding: 14rpx !important;
+    background: #FFF3E0 !important;
+    border-radius: 10rpx !important;
+    font-size: 24rpx !important;
+    line-height: 1.5 !important;
+  }
+  
+  .remark-label {
+    color: #FF9800 !important;
+    font-weight: bold !important;
+    margin-right: 8rpx !important;
+  }
+  
+  .remark-text {
+    color: #666 !important;
+  }
+  
+  /* 操作按钮 - 外部贴边，内部有间距 */
+  .action-buttons {
+    display: flex !important;
+    padding: 0 20rpx 20rpx 20rpx !important;
+    gap: 0 !important;
+    background: #fff !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  .action-btn {
+    flex: 1 !important;
+    height: 70rpx !important;
+    line-height: 70rpx !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* 全宽取消按钮 */
+  .cancel-btn-full {
+    width: 100% !important;
+    height: 70rpx !important;
+    line-height: 70rpx !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+    background: #fff !important;
+    color: #F44336 !important;
+    border: 2rpx solid #F44336 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* 全宽主按钮 */
+  .primary-btn-full {
+    width: 100% !important;
+    height: 70rpx !important;
+    line-height: 70rpx !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+    background: #4CAF50 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 80rpx 40rpx !important;
+    text-align: center !important;
+  }
+  
+  .empty-icon {
+    font-size: 100rpx !important;
+    margin-bottom: 20rpx !important;
+    opacity: 0.5 !important;
+  }
+  
+  .empty-text {
+    font-size: 26rpx !important;
+    color: #999 !important;
+    margin-bottom: 30rpx !important;
+  }
+  
+  .empty-btn {
+    padding: 0 50rpx !important;
+    height: 70rpx !important;
+    line-height: 70rpx !important;
+    background: #4CAF50 !important;
+    color: #fff !important;
+    border-radius: 35rpx !important;
+    font-size: 28rpx !important;
+  }
+  
+  /* 加载提示 */
+  .load-tip {
+    text-align: center !important;
+    padding: 15rpx 0 !important;
+    color: #999 !important;
+    font-size: 24rpx !important;
+  }
+  

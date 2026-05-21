@@ -1,0 +1,133 @@
+<view class="container">
+  <view class="form-section">
+    <!-- 选择宠物 -->
+    <view class="form-item">
+      <view class="form-label required">选择宠物</view>
+      <picker 
+        mode="selector"
+        range="{{chongwuList}}"
+        range-key="chongwumingcheng"
+        value="{{selectedChongwuIndex}}"
+        bindchange="onChongwuChange"
+      >
+        <view class="picker-view">
+          {{formData.chongwumingcheng || '请选择宠物'}}
+        </view>
+      </picker>
+      <view class="form-tip" wx:if="{{chongwuList.length === 0}}">
+        暂无宠物信息，请先添加宠物
+      </view>
+    </view>
+
+    <!-- 宠物类型（自动显示） -->
+    <view class="form-item" wx:if="{{formData.chongwuleixing}}">
+      <view class="form-label">宠物类型</view>
+      <view class="form-value">{{formData.chongwuleixing}}</view>
+    </view>
+
+    <!-- 托管类型 -->
+    <view class="form-item">
+      <view class="form-label required">托管类型</view>
+      <picker 
+        mode="selector"
+        range="{{tuoguanleixingOptions}}"
+        bindchange="onTuoguanleixingChange"
+      >
+        <view class="picker-view">
+          {{formData.tuoguanleixing || '请选择托管类型'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 托管天数 -->
+    <view class="form-item">
+      <view class="form-label required">托管天数</view>
+      <input 
+        class="form-input" 
+        type="number"
+        placeholder="请输入托管天数"
+        value="{{formData.tuoguantianshu}}"
+        bindinput="onTuoguantianshuInput"
+      />
+    </view>
+
+    <!-- 开始时间 -->
+    <view class="form-item">
+      <view class="form-label required">开始时间</view>
+      <picker 
+        mode="multiSelector"
+        range="{{dateTimeArray}}"
+        value="{{dateTimeIndex}}"
+        bindchange="onKaishishijianChange"
+        bindcolumnchange="onDateTimeColumnChange"
+      >
+        <view class="picker-view">
+          {{formData.kaishishijian || '请选择开始时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 结束时间（自动计算） -->
+    <view class="form-item" wx:if="{{formData.jieshushijian}}">
+      <view class="form-label">结束时间</view>
+      <view class="form-value">{{formData.jieshushijian}}</view>
+    </view>
+
+    <!-- 预计费用 -->
+    <view class="form-item">
+      <view class="form-label required">预计费用</view>
+      <input 
+        class="form-input" 
+        type="digit"
+        placeholder="请输入预计费用（元）"
+        value="{{formData.yujiafeiyong}}"
+        bindinput="onYujiafeiyongInput"
+      />
+    </view>
+
+    <!-- 用户姓名 -->
+    <view class="form-item">
+      <view class="form-label required">用户姓名</view>
+      <input 
+        class="form-input" 
+        placeholder="请输入用户姓名"
+        value="{{formData.yonghuxingming}}"
+        bindinput="onYonghuxingmingInput"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 联系电话 -->
+    <view class="form-item">
+      <view class="form-label required">联系电话</view>
+      <input 
+        class="form-input" 
+        type="text"
+        placeholder="请输入联系电话"
+        value="{{formData.lianxidianhua}}"
+        bindinput="onLianxidianhuaInput"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 特殊需求 -->
+    <view class="form-item">
+      <view class="form-label">特殊需求</view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入特殊需求（如饮食习惯、注意事项等）"
+        value="{{formData.teshuxuqiu}}"
+        bindinput="onTeshuxuqiuInput"
+        maxlength="2000"
+        auto-height
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitForm">
+      {{isEdit ? '更新需求' : '提交需求'}}
+    </button>
+  </view>
+</view>

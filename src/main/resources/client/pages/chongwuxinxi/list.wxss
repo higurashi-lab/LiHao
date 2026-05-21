@@ -1,0 +1,1041 @@
+.content {
+    width
+    :100%;
+    padding
+    :0 0 0 0;
+    position
+    :relative;
+    background
+    :#ffffff;
+    height
+    :100%;
+    }
+    .search{
+    min-height
+    :100rpx;
+    width
+    :100%;
+    position
+    :relative;
+    align-items
+    :center;
+    justify-content
+    :space-between;
+    display
+    :flex;
+    }
+    .search-inp-box{
+    background-color
+    :#f5f5f5;
+    margin
+    :0 30rpx 0 30rpx;
+    color
+    :#333333;
+    align-items
+    :center;
+    border-radius
+    :40rpx;
+    flex
+    :1;
+    display
+    :flex;
+    line-height
+    :64rpx;
+    font-size
+    :24rpx;
+    height
+    :64rpx;
+    padding: 0 10rpx;
+    }
+    .search-input{
+    background
+    :transparent;
+    height
+    :100%;
+    padding-left: 20rpx;
+    }
+    .searchBtn{
+    border
+    :0px;
+    padding
+    :0 40rpx 0 40rpx;
+    margin
+    :0 20rpx 0 0px;
+    border-radius
+    :40rpx;
+    background
+    :#f0f0f0;
+    font-size
+    :28rpx;
+    line-height
+    :64rpx;
+    height
+    :64rpx;
+    }
+    .categoryFlag-box{
+    width
+    :100%;
+    flex-wrap
+    :wrap;
+    background
+    :#ffffff;
+    justify-content
+    :space-between;
+    display
+    :flex;
+    height
+    :auto;
+    }
+    .category-screen{
+    margin
+    :0 2% 0 2%;
+    border-radius
+    :0px;
+    text-align
+    :center;
+    background
+    :#eeeeee;
+    width
+    :96%;
+    line-height
+    :80rpx;
+    font-size
+    :28rpx;
+    height
+    :80rpx;
+    }
+    .silder{
+    padding
+    :0px;
+    margin
+    :20rpx 0 20rpx 0;
+    white-space
+    :nowrap;
+    background
+    :none;
+    display
+    :flex;
+    width
+    :100%;
+    height
+    :80rpx;
+    }
+    .tab{
+    cursor
+    :pointer;
+    padding
+    :0 20rpx 0 20rpx;
+    margin
+    :0 8rpx;
+    color
+    :#333333;
+    background
+    :#C6EBF1;
+    display
+    :inline-block;
+    width
+    :auto;
+    line-height
+    :80rpx;
+    font-size
+    :28rpx;
+    height
+    :80rpx;
+    }
+    .active {
+    cursor
+    :pointer;
+    padding
+    :0 20rpx 0 20rpx;
+    margin
+    :0 8rpx;
+    color
+    :#ffffff;
+    background
+    :#3691a0;
+    display
+    :inline-block;
+    width
+    :auto;
+    line-height
+    :80rpx;
+    font-size
+    :28rpx;
+    }
+    
+    .add-btn{
+    border
+    :0;
+    box-shadow
+    :0 2rpx 12rpx #cccccc;
+    color
+    :#333333;
+    bottom
+    :120rpx;
+    right
+    :120rpx;
+    outline
+    :none;
+    border-radius
+    :100%;
+    background
+    :#75ebde;
+    width
+    :80rpx;
+    line-height
+    :80rpx;
+    font-size
+    :28rpx;
+    position
+    :fixed;
+    height
+    :80rpx;
+    z-index
+    :999;
+    z-index: 1!important;
+    }
+    .list-box{
+    width
+    :100%;
+    padding
+    :0 0 0 0;
+    position
+    :relative;
+    background
+    :#ffffff;
+    height
+    :100%;
+    }
+    /* three */
+    
+    
+    
+    .goods-item-box1{
+    width
+    :100%;
+    padding
+    :0 0 0 0;
+    margin
+    :0 0 20rpx 0;
+    position
+    :relative;
+    height
+    :auto;
+    }
+    .goods-img{
+    width
+    :100%;
+    object-fit
+    :cover;
+    display
+    :block;
+    height
+    :270rpx;
+    }
+    .goods-title{
+    padding
+    :0 20rpx 0 20rpx;
+    margin
+    :0 0 12rpx;
+    background-color
+    :#C6EBF130;
+    overflow
+    :hidden;
+    white-space
+    :nowrap;
+    color
+    :#333;
+    text-align
+    :center;
+    width
+    :100%;
+    line-height
+    :64rpx;
+    font-size
+    :28rpx;
+    text-overflow
+    :ellipsis;
+    height
+    :64rpx;
+    }
+    .goods-item-box2-left{
+    width
+    :48%;
+    padding
+    :0 0 0 0;
+    margin
+    :0 0 0 0;
+    position
+    :relative;
+    height
+    :auto;
+    overflow: hidden;
+    }
+    .goods-item-box2-right{
+    width
+    :48%;
+    padding
+    :0 0 0 0;
+    margin
+    :0 0 0 0;
+    position
+    :relative;
+    height
+    :auto;
+    overflow: hidden;
+    }
+    
+    
+    .goods-item-box1{
+    }
+    .goods-item-box2{
+    }
+    .goods-item-box2{
+    display: flex;
+    justify-content: space-between;
+    }
+    .goods-item-box3{
+    }
+    .goods-item-box4{
+    }
+    
+    
+    
+    .news-list-box{
+    padding: 0rpx!important;
+    width
+    :100%;
+    padding
+    :24rpx 24rpx 24rpx 24rpx;
+    margin
+    :40rpx 0 40rpx 0;
+    height
+    :auto;
+    order
+    :10;
+    }
+    .news-list-item{
+    padding: 0rpx!important;
+    padding
+    :0px 12rpx 0px 12rpx;
+    margin
+    :0 0 0 0;
+    border-color
+    :#ddd;
+    background-color
+    :#fff;
+    border-radius
+    :0;
+    border-width
+    :0 0 2rpx 0;
+    display
+    :flex;
+    width
+    :100%;
+    position
+    :relative;
+    border-style
+    :dashed;
+    justify-content
+    :space-between;
+    height
+    :100rpx;
+    }
+    .dian{
+    padding
+    :0 0 0 0;
+    box-shadow
+    :4rpx 0 4rpx #999999;
+    margin
+    :44rpx 20rpx 0 0;
+    background-color
+    :#3691a090;
+    border-radius
+    :12rpx;
+    width
+    :12rpx;
+    height
+    :12rpx;
+    }
+    .list-item-title{
+    overflow
+    :hidden;
+    white-space
+    :nowrap;
+    color
+    :#333;
+    flex
+    :1;
+    width
+    :auto;
+    line-height
+    :100rpx;
+    font-size
+    :28rpx;
+    text-overflow
+    :ellipsis;
+    height
+    :80rpx;
+    }
+    .news-icon{
+    width
+    :32rpx;
+    padding
+    :0 0 0 0;
+    margin
+    :0px 0 0 0;
+    line-height
+    :100rpx;
+    font-size
+    :32rpx;
+    color
+    :#ccc;
+    }
+    .index-box {
+    width: calc(100vw - 40rpx);
+    overflow: hidden;
+    margin: 0 2vw;
+    }
+    .hot-title{
+    display:flex;
+    padding
+    :0 24rpx 0 24rpx;
+    margin
+    :0 0 12rpx 0;
+    color
+    :#333333;
+    text-align
+    :center;
+    background
+    :#C6EBF150;
+    width
+    :100%;
+    line-height
+    :120rpx;
+    font-size
+    :36rpx;
+    padding:0!important;
+    justify-content: center;
+    }
+    
+    .hots-index-box{
+    width
+    :100%;
+    padding
+    :0px;
+    background
+    :#ffffff;
+    height
+    :auto;
+    order
+    :4;
+    }
+    .hots-list-box{
+    padding
+    :24rpx 24rpx 20rpx 24rpx;
+    flex-wrap
+    :wrap;
+    background
+    :#ffffff;
+    display
+    :flex;
+    width
+    :100%;
+    justify-content
+    :space-between;
+    height
+    :auto;
+    }
+        .hots-item-box{
+    width
+    :48%;
+    text-align
+    :center;
+    background
+    :#ffffff;
+    height
+    :auto;
+    }
+        .hots-img{
+    width
+    :100%;
+    margin
+    :0 0 24rpx 0;
+    object-fit
+    :cover;
+    border-radius
+    :0px;
+    display
+    :inline-block;
+    height
+    :200rpx;
+    }
+        .hots-title{
+    border
+    :0px solid #cdf6f2;
+    padding
+    :0px 20rpx 0px 20rpx;
+    margin
+    :0 0 24rpx 0;
+    color
+    :#333333;
+    border-radius
+    :0px;
+    background
+    :#C6EBF150;
+    line-height
+    :64rpx;
+    font-size
+    :28rpx;
+    height
+    :72rpx;
+    }
+    .hots-item-time{
+    padding
+    :0 8rpx 0 8rpx;
+    line-height
+    :48rpx;
+    font-size
+    :28rpx;
+    color
+    :#cc0000;
+    text-align
+    :right;
+    }
+    
+    
+    
+    .icons {
+    width: 6vw;
+    position: absolute;
+    left: 20rpx;
+    line-height: 6vh;
+    font-size: 30rpx;
+    }
+    
+    
+    .nodata {
+    flex-grow: 1;
+    /* color: rgb(167, 162, 162); */
+    background-color: rgba(240, 239, 239, 0.918);
+    font-size: 24rpx;
+    letter-spacing: 2rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+    
+    .goodsList-box{
+        width
+    :calc(100% - 220rpx);
+        padding
+    :24rpx 24rpx 24rpx 24rpx;
+        margin
+    :0px 0 0 0;
+        flex
+    :1;
+        height
+    :auto;
+    padding:0rpx!important;
+    width: calc(100% - 40rpx)!important;
+    margin: 20rpx 20rpx 0 20rpx!important;
+    overflow: hidden;
+    }
+    .operate-box{
+    width
+    :100%;
+    padding
+    :40rpx 20rpx 40rpx 20rpx;
+    justify-content
+    :space-between;
+    display
+    :flex;
+    height
+    :auto;
+    padding: 0px 20rpx 0px 20rpx!important;
+    width: calc(100% - 40rpx)!important;
+    }
+    .edit-box{
+    display
+    :flex;
+    }
+    .edit-icons{
+    margin
+    :0 8rpx 0 0;
+    font-size
+    :28rpx;
+    line-height
+    :1;
+    color
+    :#069888;
+    display
+    :inline-block;
+    }
+    .edit-text{
+    font-size
+    :28rpx;
+    line-height
+    :1;
+    color
+    :#069888;
+    display
+    :inline-block;
+    }
+    .delete-box{
+    display
+    :flex;
+    }
+    .del-icons{
+    margin
+    :0 8rpx 0 0;
+    font-size
+    :28rpx;
+    line-height
+    :1;
+    color
+    :#cc0000;
+    display
+    :inline-block;
+    }
+    .del-text{
+    font-size
+    :28rpx;
+    line-height
+    :1;
+    color
+    :#cc0000;
+    display
+    :inline-block;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    /* 弹出层 */
+    
+    .info-right {
+    position: fixed;
+    z-index: 999;
+    height: 100%;
+    right: 0;
+    top: 0;
+    width
+    :80%;
+    padding
+    :120rpx 20rpx 40rpx;
+    background
+    :#d1f1ed;
+    }
+    
+    
+    /* 自定义内容（根据自己需求更改,可删除） */
+    .screen-time-box{
+    width
+    :100%;
+    padding
+    :20rpx 0 20rpx 0;
+    }
+    .screen-time-label{
+    width
+    :100%;
+    padding
+    :0 0 20rpx 20rpx;
+    font-size
+    :24rpx;
+    }
+    
+    .screen-time-itemBox{
+    width
+    :100%;
+    align-items
+    :center;
+    flex-wrap
+    :wrap;
+    justify-content
+    :center;
+    display
+    :flex;
+    }
+    
+    .screen-time-item{
+    border-radius
+    :40rpx;
+    color
+    :#666666;
+    text-align
+    :center;
+    background
+    :#ffffff;
+    width
+    :40%;
+    line-height
+    :60rpx;
+    height
+    :60rpx;
+    }
+    
+    .screen-time-line{
+    width
+    :10%;
+    background
+    :#ffffff;
+    height
+    :2rpx;
+    }
+    .screen-custom-box{
+    width
+    :100%;
+    padding
+    :20rpx 0 20rpx 0;
+    }
+    .screen-custom-label{
+    width
+    :100%;
+    padding
+    :0 0 20rpx 20rpx;
+    font-size
+    :24rpx;
+    }
+    
+    .screen-custom-itemBox{
+    width
+    :100%;
+    flex-wrap
+    :wrap;
+    justify-content
+    :space-around;
+    display
+    :flex;
+    }
+    .screenTab{
+    margin
+    :10rpx 0 10rpx 0;
+    border-radius
+    :40rpx;
+    color
+    :#666666;
+    text-align
+    :center;
+    background
+    :#ffffff;
+    width
+    :calc(100% / 3 - 24rpx);
+    line-height
+    :72rpx;
+    }
+    
+    .screenTabActive{
+    margin
+    :10rpx 0 10rpx 0;
+    border-radius
+    :40rpx;
+    color
+    :#333333;
+    text-align
+    :center;
+    background
+    :#75ebde;
+    width
+    :calc(100% / 3 - 20rpx);
+    line-height
+    :72rpx;
+    }
+    .screen-intervalInput-box{
+    width
+    :100%;
+    padding
+    :20rpx 0 20rpx 0;
+    }
+    .screen-intervalInput-label{
+    width
+    :100%;
+    padding
+    :0 0 20rpx 20rpx;
+    font-size
+    :24rpx;
+    }
+    .screen-intervalInput-itemBox{
+    width
+    :100%;
+    align-items
+    :center;
+    flex-wrap
+    :wrap;
+    justify-content
+    :center;
+    display
+    :flex;
+    }
+    
+    .screen-intervalInput-item{
+    border-radius
+    :40rpx;
+    color
+    :#666666;
+    text-align
+    :center;
+    background
+    :#ffffff;
+    width
+    :40%;
+    line-height
+    :60rpx;
+    height
+    :60rpx;
+    }
+    
+    .screen-intervalInput-line{
+    width
+    :10%;
+    background
+    :#ffffff;
+    height
+    :2rpx;
+    }
+    .screen-intervalInput-line{
+    width
+    :10%;
+    background
+    :#ffffff;
+    height
+    :2rpx;
+    }
+    
+    
+    .screen-input-box{
+    width
+    :100%;
+    padding
+    :20rpx 20rpx 20rpx 0;
+    align-items
+    :center;
+    justify-content
+    :space-around;
+    display
+    :flex;
+    }
+    
+    .screen-input-label{
+    width
+    :18%;
+    padding
+    :0 0 0 20rpx;
+    font-size
+    :24rpx;
+    }
+    
+    .screen-btn-box{
+    width
+    :100%;
+    padding
+    :0 24rpx 0 24rpx;
+    margin
+    :110rpx 0 0 0;
+    align-items
+    :center;
+    justify-content
+    :flex-start;
+    display
+    :flex;
+    }
+    
+    
+    .screen-btn-reset{
+    margin
+    :0 20rpx 0 0;
+    color
+    :#888888;
+    border-radius
+    :60rpx;
+    text-align
+    :center;
+    background
+    :#ffffff;
+    width
+    :30%;
+    line-height
+    :60rpx;
+    height
+    :60rpx;
+    order
+    :2;
+    }
+    .screen-btn-confirm{
+    margin
+    :0 20rpx 0 0;
+    color
+    :#333333;
+    border-radius
+    :60rpx;
+    text-align
+    :center;
+    background
+    :#75ebde;
+    width
+    :30%;
+    line-height
+    :60rpx;
+    height
+    :60rpx;
+    order
+    :1;
+    }
+    
+    
+    /* ========== 新增：我的宠物弹窗样式 ========== */
+    
+    /* 弹窗容器 */
+    .my-pet-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* 遮罩层 */
+    .modal-mask {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    /* 弹窗内容 */
+    .modal-content {
+      position: relative;
+      width: 600rpx;
+      background-color: #ffffff;
+      border-radius: 24rpx;
+      overflow: hidden;
+      box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+    }
+    
+    /* 弹窗头部 */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32rpx 32rpx 20rpx;
+      border-bottom: 1rpx solid #f0f0f0;
+    }
+    
+    .modal-title {
+      font-size: 36rpx;
+      font-weight: 600;
+      color: #333333;
+    }
+    
+    .modal-close {
+      font-size: 48rpx;
+      color: #999999;
+      line-height: 1;
+      padding: 10rpx;
+    }
+    
+    /* 弹窗主体 */
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48rpx 32rpx;
+    }
+    
+    .modal-icon {
+      width: 160rpx;
+      height: 160rpx;
+      margin-bottom: 32rpx;
+    }
+    
+    .modal-desc {
+      font-size: 28rpx;
+      color: #666666;
+      text-align: center;
+      line-height: 1.6;
+    }
+    
+    /* 弹窗底部按钮 */
+    .modal-footer {
+      display: flex;
+      padding: 24rpx 32rpx 32rpx;
+    }
+    
+    .modal-btn-cancel,
+    .modal-btn-confirm {
+      flex: 1;
+      height: 88rpx;
+      line-height: 88rpx;
+      font-size: 30rpx;
+      border-radius: 44rpx;
+      border: none;
+      margin: 0 12rpx;
+    }
+    
+    .modal-btn-cancel {
+      background-color: #f5f5f5;
+      color: #666666;
+    }
+    
+    .modal-btn-confirm {
+      background: linear-gradient(135deg, #75ebde 0%, #3691a0 100%);
+      color: #ffffff;
+    }
+    
+    .modal-btn-cancel::after,
+    .modal-btn-confirm::after {
+      border: none;
+    }
+    
+    /* ========== 浮动按钮样式 ========== */
+    
+    .float-add-btn {
+      position: fixed;
+      right: 30rpx;
+      bottom: 200rpx;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 120rpx;
+      height: 120rpx;
+      background: linear-gradient(135deg, #75ebde 0%, #3691a0 100%);
+      border-radius: 50%;
+      box-shadow: 0 8rpx 24rpx rgba(54, 145, 160, 0.4);
+      z-index: 998;
+    }
+    
+    .float-add-btn .iconfont {
+      font-size: 40rpx;
+      color: #ffffff;
+    }
+    
+    .float-btn-text {
+      font-size: 20rpx;
+      color: #ffffff;
+      margin-top: 4rpx;
+      white-space: nowrap;
+    }
+    
+    /* 如果没有图标字体，用+号替代 */
+    .float-add-btn .icon-tianjia::before {
+      content: '+';
+      font-size: 48rpx;
+      font-weight: bold;
+    }
+    

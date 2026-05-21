@@ -1,0 +1,161 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">我的活动</view>
+    <view class="header-actions">
+      <view class="search-icon" bindtap="toggleSearch">
+        <text>🔍</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box" wx:if="{{showSearch}}">
+    <input 
+      class="search-input" 
+      placeholder="搜索活动名称"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 报名列表 -->
+  <view class="registration-list">
+    <!-- 列表项 -->
+    <view 
+      wx:for="{{registrationList}}" 
+      wx:key="id"
+      class="registration-item"
+    >
+      <!-- 活动信息 -->
+      <view class="activity-info" bindtap="viewActivity" data-activityid="{{item.activityId}}">
+        <!-- 封面图 -->
+        <view class="activity-cover">
+          <image 
+            wx:if="{{item.coverImage}}"
+            class="cover-img" 
+            src="{{baseURL + item.coverImage}}" 
+            mode="aspectFill"
+          />
+          <view wx:else class="cover-placeholder">
+            <text>📅</text>
+          </view>
+        </view>
+
+        <!-- 活动详情 -->
+        <view class="activity-details">
+          <view class="activity-title">
+            {{item.activityTitle || item.title || '活动名称'}}
+          </view>
+          
+          <view class="activity-meta">
+            <view class="meta-item">
+              <text class="meta-icon">📍</text>
+              <text class="meta-text">{{item.location || '待定'}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="meta-icon">🕐</text>
+              <text class="meta-text">{{item.formattedStartTime}}</text>
+            </view>
+          </view>
+
+          <!-- 活动状态 -->
+          <view wx:if="{{item.activityStatus}}" class="activity-status {{item.activityStatusClass}}">
+            {{item.activityStatusText}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 报名信息 -->
+      <view class="registration-info">
+        <view class="info-row">
+          <view class="info-item">
+            <text class="info-label">报名人：</text>
+            <text class="info-value">{{item.username}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">联系电话：</text>
+            <text class="info-value">{{item.userPhone}}</text>
+          </view>
+        </view>
+
+        <view class="info-row">
+          <view class="info-item full">
+            <text class="info-label">报名时间：</text>
+            <text class="info-value">{{item.formattedRegistrationTime}}</text>
+          </view>
+        </view>
+
+        <!-- 备注 -->
+        <view wx:if="{{item.remark}}" class="info-row">
+          <view class="info-item full">
+            <text class="info-label">备注：</text>
+            <text class="info-value remark">{{item.remark}}</text>
+          </view>
+        </view>
+
+        <!-- 报名状态 -->
+        <view class="status-row">
+          <view class="registration-status {{item.statusClass}}">
+            {{item.statusText}}
+          </view>
+          
+          <!-- 审核信息 -->
+          <view wx:if="{{item.status === 'approved' || item.status === 'rejected'}}" class="review-info">
+            <text class="review-text">
+              审核人：{{item.reviewerName || '管理员'}}
+            </text>
+            <text class="review-text" wx:if="{{item.formattedReviewTime}}">
+              时间：{{item.formattedReviewTime}}
+            </text>
+          </view>
+        </view>
+
+        <!-- 审核备注 -->
+        <view wx:if="{{item.reviewRemark && (item.status === 'rejected')}}" class="review-remark">
+          <text class="remark-label">拒绝原因：</text>
+          <text class="remark-text">{{item.reviewRemark}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <!-- 待审核状态显示取消报名按钮 -->
+        <button 
+          wx:if="{{item.status === 'pending'}}"
+          class="action-btn cancel-btn-full" 
+          bindtap="cancelRegistration"
+          data-item="{{item}}"
+        >
+          取消报名
+        </button>
+
+        <!-- 已通过状态显示查看活动按钮 -->
+        <button 
+          wx:if="{{item.status === 'approved' && (item.activityStatus === 'upcoming' || item.activityStatus === 'ongoing')}}"
+          class="action-btn primary-btn-full" 
+          bindtap="viewActivity"
+          data-activityid="{{item.activityId}}"
+        >
+          查看活动
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{registrationList.length === 0}}" class="empty-state">
+      <view class="empty-icon">📋</view>
+      <view class="empty-text">暂无报名记录</view>
+      <button class="empty-btn" bindtap="goHome">
+        去报名活动
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view wx:if="{{registrationList.length > 0 && !flag}}" class="load-tip">
+    没有更多数据了
+  </view>
+</view>

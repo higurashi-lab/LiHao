@@ -1,0 +1,66 @@
+<view class="ai-recognition-container">
+  <view class="header">
+    <text class="title">AI动物识别</text>
+    <text class="subtitle">上传图片，智能识别动物种类</text>
+  </view>
+
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <view class="upload-box" bindtap="chooseImage">
+      <image wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFit" class="preview-image"></image>
+      <view wx:else class="upload-placeholder">
+        <text class="cuIcon-cameraadd upload-icon"></text>
+        <text class="upload-text">点击上传图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 识别按钮 -->
+  <view class="action-section">
+    <button class="recognize-btn" bindtap="recognizeAnimal" disabled="{{!imageUrl || recognizing}}">
+      <text wx:if="{{!recognizing}}">开始识别</text>
+      <text wx:else>识别中...</text>
+    </button>
+    <button class="reset-btn" bindtap="reset" wx:if="{{imageUrl}}">重新上传</button>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-card">
+      <view class="result-header">
+        <text class="result-title">识别结果</text>
+      </view>
+      <view class="result-content">
+        <view class="result-item">
+          <text class="label">动物名称：</text>
+          <text class="value">{{result.name}}</text>
+        </view>
+        <view class="result-item">
+          <text class="label">置信度：</text>
+          <text class="value">{{result.confidence}}%</text>
+        </view>
+        <view class="result-item full-width" wx:if="{{result.description}}">
+          <text class="label">简介：</text>
+          <text class="value description">{{result.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-section" wx:if="{{historyList.length > 0}}">
+    <view class="history-header">
+      <text class="history-title">识别历史</text>
+      <text class="clear-history" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="index" bindtap="viewHistory" data-item="{{item}}">
+        <image src="{{item.imageUrl}}" mode="aspectFill" class="history-image"></image>
+        <view class="history-info">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

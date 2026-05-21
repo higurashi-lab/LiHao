@@ -1,0 +1,75 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >宠物类型</view>
+    <picker   class="down-item-picker"     bindchange="chongwuleixingChange" value="{{chongwuleixingIndex}}"  range="{{chongwuleixingList}}">
+                <view class="down-item-picker-text">
+                    {{chongwuleixingIndex||chongwuleixingIndex==0?chongwuleixingList[chongwuleixingIndex]:"请选择宠物类型"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">领养目的</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.lingyangmude==true}}"  placeholder="领养目的" model:value="{{lingyangmude}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">发布时间</view>
+        <view class="down-item-picker"  bindtap="onfabushijianTap">
+            <view class="down-item-picker-text">         {{fabushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showfabushijian}}" bind:dateHandler="fabushijianTap"></com-date>
+<view class="item-box"  >
+    <view class="item-label">领养期望</view>
+
+    <textarea model:value="{{lingyangqiwang}}" placeholder="领养期望"     data-info="{{lingyangqiwang}}" maxlength="300" id="lingyangqiwang"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

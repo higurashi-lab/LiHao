@@ -1,0 +1,10 @@
+
+{
+  "usingComponents": {
+    "com-date": "/component/com-date/com-date",
+    "com-edit": "/component/com-editor/com-editor"
+  },
+  "navigationBarTitleText": "宠物分类",
+  "navigationBarBackgroundColor":"#C6EBF1",
+  "navigationBarTextStyle": "black"
+}

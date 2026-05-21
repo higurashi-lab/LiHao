@@ -1,0 +1,38 @@
+<view class="volunteer-container">
+  <view class="status-card">
+    <view class="status-header">
+      <text class="status-title">志愿者状态</text>
+    </view>
+    
+    <view class="status-content">
+      <view class="status-item">
+        <text class="label">当前状态：</text>
+        <text class="value {{shifozhiyuanzhe === '是' ? 'is-volunteer' : ''}}">
+          {{shifozhiyuanzhe === '是' ? '是志愿者' : '不是志愿者'}}
+        </text>
+      </view>
+      
+      <view class="status-item" wx:if="{{zhiyuanzheZhuangtai}}">
+        <text class="label">申请状态：</text>
+        <text class="value">{{zhiyuanzheZhuangtai}}</text>
+      </view>
+      
+      <view class="status-desc">
+        <text>{{statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="volunteer-info" wx:if="{{shifozhiyuanzhe === '是'}}">
+    <view class="info-title">志愿者权益</view>
+    <view class="info-list">
+      <view class="info-item">可以参与志愿者活动</view>
+      <view class="info-item">可以领养宠物</view>
+      <view class="info-item">获得志愿者证书</view>
+    </view>
+  </view>
+
+  <view class="apply-section" wx:if="{{showApplyButton}}">
+    <button class="apply-btn" bindtap="applyVolunteer">申请成为志愿者</button>
+  </view>
+</view>

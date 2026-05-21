@@ -1,0 +1,131 @@
+<view class="container">
+  <!-- 基本信息卡片 -->
+  <view class="info-card">
+    <view style="position: relative;">
+      <view class="activity-title">需求编号：{{detail.xuqiubianhao}}</view>
+      <view class="status-badge-inline {{detail.xuqiuzhuangtai === '待接单' ? 'status-pending' : detail.xuqiuzhuangtai === '已接单' ? 'status-accepted' : detail.xuqiuzhuangtai === '已完成' ? 'status-completed' : 'status-cancelled'}}">
+        {{detail.xuqiuzhuangtai}}
+      </view>
+    </view>
+
+    <!-- 信息列表 -->
+    <view class="info-list">
+      <!-- 宠物信息 -->
+      <view class="info-item">
+        <view class="info-icon">🐾</view>
+        <view class="info-content">
+          <view class="info-label">宠物信息</view>
+          <view class="info-value">{{detail.chongwumingcheng}} ({{detail.chongwuleixing}})</view>
+        </view>
+      </view>
+
+      <!-- 托管类型 -->
+      <view class="info-item">
+        <view class="info-icon">📋</view>
+        <view class="info-content">
+          <view class="info-label">托管类型</view>
+          <view class="info-value">{{detail.tuoguanleixing}}</view>
+        </view>
+      </view>
+
+      <!-- 托管天数 -->
+      <view class="info-item">
+        <view class="info-icon">📅</view>
+        <view class="info-content">
+          <view class="info-label">托管天数</view>
+          <view class="info-value">{{detail.tuoguantianshu}}天</view>
+        </view>
+      </view>
+
+      <!-- 开始时间 -->
+      <view class="info-item">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">开始时间</view>
+          <view class="info-value">{{formattedKaishishijian}}</view>
+        </view>
+      </view>
+
+      <!-- 结束时间 -->
+      <view class="info-item">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <view class="info-label">结束时间</view>
+          <view class="info-value">{{formattedJieshushijian}}</view>
+        </view>
+      </view>
+
+      <!-- 预计费用 -->
+      <view class="info-item">
+        <view class="info-icon">💰</view>
+        <view class="info-content">
+          <view class="info-label">预计费用</view>
+          <view class="info-value fee-value">¥{{detail.yujiafeiyong}}</view>
+        </view>
+      </view>
+
+      <!-- 用户信息 -->
+      <view class="info-item">
+        <view class="info-icon">👤</view>
+        <view class="info-content">
+          <view class="info-label">用户姓名</view>
+          <view class="info-value">{{detail.yonghuxingming}}</view>
+        </view>
+      </view>
+
+      <!-- 联系电话 -->
+      <view class="info-item">
+        <view class="info-icon">📞</view>
+        <view class="info-content">
+          <view class="info-label">联系电话</view>
+          <view class="info-value">{{detail.lianxidianhua}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 特殊需求 -->
+  <view class="content-card">
+    <view class="card-title">特殊需求</view>
+    <view class="content-text">{{detail.teshuxuqiu || '无特殊需求'}}</view>
+  </view>
+
+  <!-- 管理员操作 -->
+  <view class="admin-card" wx:if="{{role === '管理员'}}">
+    <view class="card-title">管理操作</view>
+    <view class="admin-btns">
+      <button class="admin-btn primary" bindtap="acceptOrder" wx:if="{{canAccept}}">
+        <text>✓</text>
+        <text>接单</text>
+      </button>
+      <button class="admin-btn view" bindtap="viewOrder" wx:if="{{detail.xuqiuzhuangtai !== '待接单'}}">
+        <text>📋</text>
+        <text>查看订单</text>
+      </button>
+      <button class="admin-btn edit" bindtap="editXuqiu">
+        <text>✏️</text>
+        <text>编辑</text>
+      </button>
+      <button class="admin-btn danger" bindtap="deleteXuqiu">
+        <text>🗑️</text>
+        <text>删除</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 100rpx;"></view>
+
+  <!-- 底部按钮栏（用户） -->
+  <view class="bottom-bar" wx:if="{{role !== '管理员'}}">
+    <button class="btn-edit" bindtap="editXuqiu" wx:if="{{detail.xuqiuzhuangtai === '待接单'}}">
+      编辑需求
+    </button>
+    <button class="btn-delete" bindtap="deleteXuqiu" wx:if="{{detail.xuqiuzhuangtai === '待接单'}}">
+      删除需求
+    </button>
+    <button class="btn-view" bindtap="viewOrder" wx:if="{{detail.xuqiuzhuangtai !== '待接单'}}">
+      查看订单
+    </button>
+  </view>
+</view>

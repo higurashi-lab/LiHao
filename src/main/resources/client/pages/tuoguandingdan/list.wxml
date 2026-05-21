@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <input 
+        class="search-input" 
+        placeholder="搜索订单编号" 
+        value="{{searchForm.dingdanbianhao}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <picker 
+        class="status-picker" 
+        mode="selector"
+        range="{{statusOptions}}"
+        bindchange="onStatusChange"
+      >
+        <view class="picker-text">{{searchForm.dingdanzhuangtai || '全部'}}</view>
+      </picker>
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+  </view>
+
+  <!-- 托管订单列表 -->
+  <view class="activity-list">
+    <view 
+      class="activity-item"
+      wx:for="{{goodsListData}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-item="{{item}}"
+      bindtap="detailBtn"
+    >
+      <view class="card-content">
+        <view class="activity-info">
+          <!-- 状态标签 -->
+          <view class="status-tag {{getStatusClass(item.dingdanzhuangtai)}}">
+            {{item.dingdanzhuangtai}}
+          </view>
+
+          <!-- 订单编号 -->
+          <view class="activity-title">订单编号：{{item.dingdanbianhao}}</view>
+          
+          <!-- 宠物信息 -->
+          <view class="info-row">
+            <text class="info-icon">🐾</text>
+            <text class="info-text">{{item.chongwumingcheng}}</text>
+          </view>
+
+          <!-- 托管类型和天数 -->
+          <view class="info-row">
+            <text class="info-icon">📋</text>
+            <text class="info-text">{{item.tuoguanleixing}} · {{item.tuoguantianshu}}天</text>
+          </view>
+
+          <!-- 时间 -->
+          <view class="info-row">
+            <text class="info-icon">📅</text>
+            <text class="info-text">{{formatTime(item.kaishishijian)}} 至 {{formatTime(item.jieshushijian)}}</text>
+          </view>
+
+          <!-- 费用和支付状态 -->
+          <view class="info-row info-bottom">
+            <view class="info-left">
+              <text class="info-icon">💳</text>
+              <text class="info-text">{{item.zhifuzhuangtai}}</text>
+            </view>
+            <view class="info-right">
+              <text class="fee-label">实付费用:</text>
+              <text class="fee-value">¥{{item.shifufeiyong}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 管理按钮 -->
+      <view class="action-btns" wx:if="{{editAuth || delAuth}}" catchtap="stopPropagation">
+        <view class="edit-btn" wx:if="{{editAuth}}" data-id="{{item.id}}" catchtap="editBtn">编辑</view>
+        <view class="delete-btn" wx:if="{{delAuth}}" data-id="{{item.id}}" catchtap="deleteBtn">删除</view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{goodsListData.length === 0}}">
+      <image class="empty-img" src="/static/empty.png" mode="aspectFit" />
+      <text class="empty-text">暂无托管订单</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{goodsListData.length > 0 && !flag}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" wx:if="{{addAuth}}" bindtap="addTap">
+    <text class="add-icon">+</text>
+  </view>
+
+  <!-- 返回顶部按钮 -->
+  <view class="back-to-top" wx:if="{{showToTopButton}}" bindtap="backToTop">
+    <text class="top-icon">↑</text>
+  </view>
+</view>

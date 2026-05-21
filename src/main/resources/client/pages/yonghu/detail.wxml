@@ -1,0 +1,105 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+    <!-- ${column.loginUser}, xingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">姓名：</view>
+<view class="detail-item-text">{{detailList.xingming}}</view>
+</view>
+
+
+<view class="detail-detail-img-box">
+<view class="detail-item-label">头像：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.touxiang}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+    <!-- ${column.loginUser}, xingbie,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">性别：</view>
+<view class="detail-item-text">{{detailList.xingbie}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shouji,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">手机：</view>
+<view class="detail-item-text">{{detailList.shouji}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shengri,日-->
+<view class="detail-item-box" >
+<view class="detail-item-label">生日：</view>
+<view class="detail-item-text">{{detailList.shengri}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, suozaichengshi,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">所在城市：</view>
+<view class="detail-item-text">{{detailList.suozaichengshi}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, wodechongwu,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">我的宠物：</view>
+<view class="detail-item-text">{{detailList.wodechongwu}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, gerenbiaoqian,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">个人标签：</view>
+<view class="detail-item-text">{{detailList.gerenbiaoqian}}</view>
+</view>
+
+
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">我的简介</view>
+<view class="detail-item-text">{{detailList.wodejianjie}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+    
+
+
+</view>
+
+</view>
+</view>

@@ -1,0 +1,10 @@
+<view class="message-container">
+    <view class="message-box">
+        <button class="btn" bind:tap="messageTap">留言</button>
+    </view>
+    <view class="content">
+        <view class="message-list">
+            <comment-item treeData="{{messageList}}" tableName="messages" bind:refreshParent="onLoad"></comment-item>
+        </view>
+    </view>
+</view>

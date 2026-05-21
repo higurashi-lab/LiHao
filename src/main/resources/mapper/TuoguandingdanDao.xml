@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.TuoguandingdanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.TuoguandingdanEntity" id="tuoguandingdanMap">
+        <result property="dingdanbianhao" column="dingdanbianhao"/>
+        <result property="xuqiuId" column="xuqiu_id"/>
+        <result property="xuqiubianhao" column="xuqiubianhao"/>
+        <result property="chongwumingcheng" column="chongwumingcheng"/>
+        <result property="tuoguanleixing" column="tuoguanleixing"/>
+        <result property="tuoguantianshu" column="tuoguantianshu"/>
+        <result property="kaishishijian" column="kaishishijian"/>
+        <result property="jieshushijian" column="jieshushijian"/>
+        <result property="shifufeiyong" column="shifufeiyong"/>
+        <result property="dingdanzhuangtai" column="dingdanzhuangtai"/>
+        <result property="zhifuzhuangtai" column="zhifuzhuangtai"/>
+        <result property="zhifushijian" column="zhifushijian"/>
+        <result property="jiedanshijian" column="jiedanshijian"/>
+        <result property="wanchengshijian" column="wanchengshijian"/>
+        <result property="yonghuId" column="yonghu_id"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="lianxidianhua" column="lianxidianhua"/>
+        <result property="beizhu" column="beizhu"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.TuoguandingdanView" >
+
+		SELECT  tuoguandingdan.* FROM tuoguandingdan  tuoguandingdan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.TuoguandingdanView" >
+		SELECT * FROM tuoguandingdan  tuoguandingdan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

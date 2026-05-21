@@ -1,0 +1,45 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+<view class="detail-box">
+
+
+    <!-- ${column.loginUser}, chongwuleixing,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">宠物类型：</view>
+<view class="detail-item-text">{{detailList.chongwuleixing}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+    
+
+
+</view>
+
+</view>
+</view>

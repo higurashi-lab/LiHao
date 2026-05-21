@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 状态标识 -->
+  <view class="status-section">
+    <view class="status-badge status-{{detail.status}}">
+      {{getStatusText(detail.status)}}
+    </view>
+  </view>
+
+  <!-- 报名信息 -->
+  <view class="info-section">
+    <view class="section-title">报名信息</view>
+    
+    <view class="info-item">
+      <view class="info-label">姓名</view>
+      <view class="info-value">{{detail.username}}</view>
+    </view>
+
+    <view class="info-item">
+      <view class="info-label">联系电话</view>
+      <view class="info-value">
+        <text>{{detail.userPhone}}</text>
+        <text class="copy-btn" data-text="{{detail.userPhone}}" bindtap="copyText">复制</text>
+      </view>
+    </view>
+
+    <view class="info-item">
+      <view class="info-label">报名时间</view>
+      <view class="info-value">{{formatTime(detail.registrationTime)}}</view>
+    </view>
+
+    <view class="info-item" wx:if="{{detail.remark}}">
+      <view class="info-label">报名备注</view>
+      <view class="info-value remark">{{detail.remark}}</view>
+    </view>
+  </view>
+
+  <!-- 审核信息 -->
+  <view class="review-section" wx:if="{{detail.reviewTime}}">
+    <view class="section-title">审核信息</view>
+    
+    <view class="info-item">
+      <view class="info-label">审核时间</view>
+      <view class="info-value">{{formatTime(detail.reviewTime)}}</view>
+    </view>
+
+    <view class="info-item" wx:if="{{detail.reviewRemark}}">
+      <view class="info-label">审核备注</view>
+      <view class="info-value review-remark">{{detail.reviewRemark}}</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="bottom-bar">
+    <!-- 用户操作 -->
+    <view class="btn-group" wx:if="{{role !== '管理员'}}">
+      <button class="btn-secondary" bindtap="viewActivity">查看活动</button>
+      <button 
+        class="btn-danger" 
+        wx:if="{{detail.status === 'pending' || detail.status === 'approved'}}"
+        bindtap="cancelRegistration"
+      >
+        取消报名
+      </button>
+    </view>
+
+    <!-- 管理员操作 -->
+    <view class="btn-group" wx:if="{{role === '管理员'}}">
+      <button class="btn-secondary" bindtap="viewActivity">查看活动</button>
+      <button 
+        class="btn-success" 
+        wx:if="{{detail.status === 'pending'}}"
+        bindtap="approveRegistration"
+      >
+        通过
+      </button>
+      <button 
+        class="btn-danger" 
+        wx:if="{{detail.status === 'pending'}}"
+        bindtap="rejectRegistration"
+      >
+        拒绝
+      </button>
+    </view>
+  </view>
+</view>

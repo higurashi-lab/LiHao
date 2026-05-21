@@ -1,0 +1,110 @@
+<view class="container">
+  <view class="detail-container">
+    <!-- 头部信息 -->
+    <view class="header-card">
+      <view class="header-title">
+        <text class="pet-icon">🐾</text>
+        <text class="pet-name">{{detail.chongwumingcheng}}</text>
+      </view>
+      <view class="check-tag">{{detail.jianchaxiangmu}}</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="title-icon">📋</text>
+        <text>基本信息</text>
+      </view>
+      
+      <view class="info-row">
+        <view class="info-label">体检日期</view>
+        <view class="info-value">{{detail.tijianriqi}}</view>
+      </view>
+      
+      <view class="info-row">
+        <view class="info-label">检查项目</view>
+        <view class="info-value">{{detail.jianchaxiangmu}}</view>
+      </view>
+      
+      <view class="info-row">
+        <view class="info-label">检查医生</view>
+        <view class="info-value">{{detail.jianchayisheng || '未填写'}}</view>
+      </view>
+      
+      <view class="info-row" wx:if="{{detail.jianchajigou}}">
+        <view class="info-label">检查机构</view>
+        <view class="info-value">{{detail.jianchajigou}}</view>
+      </view>
+    </view>
+
+    <!-- 检查结果 -->
+    <view class="info-card" wx:if="{{detail.jianchajieguo}}">
+      <view class="card-title">
+        <text class="title-icon">✅</text>
+        <text>检查结果</text>
+      </view>
+      <view class="content-text">{{detail.jianchajieguo}}</view>
+    </view>
+
+    <!-- 医生建议 -->
+    <view class="info-card" wx:if="{{detail.yishengjianyi}}">
+      <view class="card-title">
+        <text class="title-icon">💡</text>
+        <text>医生建议</text>
+      </view>
+      <view class="content-text suggest">{{detail.yishengjianyi}}</view>
+    </view>
+
+    <!-- 异常指标 -->
+    <view class="info-card" wx:if="{{detail.yichangzhibiao}}">
+      <view class="card-title">
+        <text class="title-icon">⚠️</text>
+        <text>异常指标</text>
+      </view>
+      <view class="content-text warning">{{detail.yichangzhibiao}}</view>
+    </view>
+
+    <!-- 复查时间 -->
+    <view class="info-card" wx:if="{{detail.fuchashijian}}">
+      <view class="card-title">
+        <text class="title-icon">📅</text>
+        <text>复查时间</text>
+      </view>
+      <view class="content-text">{{detail.fuchashijian}}</view>
+    </view>
+
+    <!-- 报告图片 -->
+    <view class="info-card" wx:if="{{detail.baogaotupian}}">
+      <view class="card-title">
+        <text class="title-icon">🖼️</text>
+        <text>报告图片</text>
+      </view>
+      <view class="image-box">
+        <image 
+          class="report-image" 
+          src="{{baseURL + detail.baogaotupian}}" 
+          mode="aspectFill"
+          bind:tap="previewImage"
+          data-url="{{baseURL + detail.baogaotupian}}"
+        ></image>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="info-card" wx:if="{{detail.beizhu}}">
+      <view class="card-title">
+        <text class="title-icon">📝</text>
+        <text>备注</text>
+      </view>
+      <view class="content-text">{{detail.beizhu}}</view>
+    </view>
+
+    <!-- 编辑按钮 -->
+    <view class="btn-group">
+      <button class="edit-btn" bindtap="onEdit">
+        <text class="iconfont icon-xiugai1"></text>
+        编辑报告
+      </button>
+    </view>
+  </view>
+</view>

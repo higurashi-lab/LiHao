@@ -1,0 +1,76 @@
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">宠物名称</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.chongwumingcheng==true}}"  placeholder="宠物名称" model:value="{{chongwumingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadchongwutupian">
+    <view   class="item-label">宠物图片</view>
+    <image  src="{{chongwutupianPath?chongwutupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">宠物品种</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.chongwupinzhong==true}}"  placeholder="宠物品种" model:value="{{chongwupinzhong}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">宠物性别</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.chongwuxingbie==true}}"  placeholder="宠物性别" model:value="{{chongwuxingbie}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">宠物年龄</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.chongwunianling==true}}"  placeholder="宠物年龄" model:value="{{chongwunianling}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">申请时间</view>
+        <view class="down-item-picker"  bindtap="onshenqingshijianTap">
+            <view class="down-item-picker-text">         {{shenqingshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showshenqingshijian}}" bind:dateHandler="shenqingshijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机</view>
+        <input  class="item-input"
+                type="text"  disabled="{{ro.shouji==true}}"  placeholder="手机" model:value="{{shouji}}" />
+    </view>
+
+<view class="item-box"  >
+    <view class="item-label">申请说明</view>
+
+    <textarea model:value="{{shenqingshuoming}}" placeholder="申请说明"     data-info="{{shenqingshuoming}}" maxlength="300" id="shenqingshuoming"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
